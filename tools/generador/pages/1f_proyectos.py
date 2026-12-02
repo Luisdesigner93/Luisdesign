@@ -44,12 +44,12 @@ _PJ_ROTA = {
     'temporis-pro': ['06-tarjetas', '14-tablet'],
     'khronos': ['02-colores-variedades', '04-botella-american-pale-ale'],
     'sustentando': ['10-web-monitor', '12-llaveros'],
-    'citrex': ['07-fichas-tecnicas', '03-construccion-logotipo'],
+    'citrex': ['03-construccion-logotipo', '07-fichas-tecnicas'],
 }
 
 
 # Portada de la tarjeta en esta página cuando difiere de la del caso (nombre de archivo sin extensión)
-_PJ_PORTADA = {'yomecontrolo': '01-logo', 'sustentando': '07-stand', 'citrex': '05-credencial'}
+_PJ_PORTADA = {'yomecontrolo': '01-logo', 'sustentando': '07-stand', 'citrex': '12-portada-bidon'}
 
 
 def _pj_portada(pr, lazy):

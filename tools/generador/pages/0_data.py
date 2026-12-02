@@ -146,7 +146,8 @@ PROJECTS = [
          summary='Rebranding para Citrex Chile, que desarrolla productos de limpieza, desinfección y aditivos para la industria. Una identidad más clara y un sistema de etiquetas para que cada producto se distinga a simple vista, también en bodega.',
          tags=['Identidad', 'Packaging'], role='Rebranding, manual de marca y sistema de etiquetas', client='Citrex Chile', team='Con Hans Kohnenkamp',
          # El orden en la página del caso lo fija 4l_citrex.py
-         images=[img('citrex', '01-logotipo-aplicaciones.jpg', 1770, 1083, 'Logotipo de Citrex y su isotipo CX en blanco, azul marino y turquesa sobre fondos de la paleta, con el tagline «Mejores prácticas, nuevos productos».', 'Logotipo e isotipo.'),
+         images=[img('citrex', '12-portada-bidon.jpg', 1200, 1500, 'Bidón de 5 kg de Anolex de Citrex sobre un fondo claro con líneas diagonales menta.', 'Bidón Anolex.'),
+                 img('citrex', '01-logotipo-aplicaciones.jpg', 1770, 1083, 'Logotipo de Citrex y su isotipo CX en blanco, azul marino y turquesa sobre fondos de la paleta, con el tagline «Mejores prácticas, nuevos productos».', 'Logotipo e isotipo.'),
                  img('citrex', '02-paleta-colores.jpg', 1770, 844, 'Paleta de Citrex: azul marino 289 C, verde petróleo 7722 C, turquesa 3262 C y amarillo 1345 C, con sus valores Hex, RGB y CMYK, más blanco, dos grises y negro.', 'Paleta de colores.'),
                  img('citrex', '03-construccion-logotipo.jpg', 1770, 1181, 'Manual de marca de Citrex abierto en la construcción del logotipo y del isotipo CX, trazados sobre una retícula turquesa.', 'Construcción del logotipo.'),
                  img('citrex', '04-formatos-logotipo.jpg', 1770, 2577, 'Página del manual de marca con los formatos del logotipo: horizontal, reducido o isotipo, etiqueta vertical, cuadrado o avatar y favicon.', 'Formatos del logotipo.'),
