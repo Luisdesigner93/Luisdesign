@@ -271,13 +271,6 @@
 
 /* En modo oscuro el hero y Marca y producto se invierten a blanco (como el hero de la home anterior) */
 
-/* Cursor: un anillo del color destacado, solo el borde (solo con mouse o trackpad; js/main.js) */
-html.has-cursor, html.has-cursor * { cursor: none !important; }
-.pl-cursor { position: fixed; z-index: 1000; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 2px solid var(--pl-line); border-radius: 50%; background: transparent;
-  pointer-events: none; opacity: 0; transition: opacity .2s, width .25s var(--ease), height .25s var(--ease), margin .25s var(--ease); }
-.pl-cursor.is-visible { opacity: 1; }
-.pl-cursor.is-hover { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
-
 /* Sistemas: con JavaScript, el título y las disciplinas aparecen cuando la línea pasa por ellos */
 .thread-js .pl-caps-title, .thread-js .pl-cap { opacity: 0; translate: 0 10px; filter: blur(4px); transition: opacity .6s var(--ease), translate .6s var(--ease), filter .6s var(--ease); }
 .thread-js .pl-caps-title.is-on, .thread-js .pl-cap.is-on { opacity: 1; translate: 0 0; filter: none; }
