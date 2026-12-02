@@ -414,6 +414,28 @@ DIALOGO_CONTACTO = '''      <dialog class="pl-dialog" id="pl-conversemos" aria-l
 '''
 
 
+def _migas(path, title, lang):
+    """Migas de pan (BreadcrumbList) para buscadores: Inicio › sección › página. Sin migas en las portadas."""
+    en = lang == 'en'
+    base = 'en/' if en else ''
+    ruta = path[3:] if en else path
+    inicio = ('Home' if en else 'Inicio', base + 'index.html')
+    secciones = {'servicios.html': 'Servicios', 'blog.html': 'Blog', 'sobre-mi.html': 'About me' if en else 'Sobre mí',
+                 'privacidad.html': 'Privacidad', 'proyectos/index.html': 'Proyectos'}
+    nombre = title.split(' · ')[0]
+    if ruta in secciones:
+        items = [inicio, (secciones[ruta], path)]
+    elif ruta.startswith('proyectos/'):
+        items = [inicio, ('Proyectos', 'proyectos/index.html'), (nombre.split(':')[0], path)]
+    elif ruta.startswith('noticias/'):
+        items = [inicio, ('Blog', base + 'blog.html'), (nombre, path)]
+    else:
+        return None
+    return {'@context': 'https://schema.org', '@type': 'BreadcrumbList',
+            'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': n, 'item': SITE + u}
+                                for i, (n, u) in enumerate(items, 1)]}
+
+
 def page(path, title, desc, body, current=None, contact=True, cta_title=None, cta_lead=None, ogtype='website',
          noindex=False, absolute=False, html_class='motion', canonical=None, extra_css=None, wa_href=None, email_subject=None,
          email_first=False, email_label=None, lang='es', alternates=None, og_image=None, og_alt=None, jsonld=None, ab=None):
@@ -424,6 +446,10 @@ def page(path, title, desc, body, current=None, contact=True, cta_title=None, ct
         p = '../' * depth
         home = p or './'
     url = SITE + (path if canonical is None else canonical)
+    if not noindex:
+        miga = _migas(path, title, lang)
+        if miga:
+            jsonld = list(jsonld or []) + [miga]
     values = {
         'html_class': html_class, 'title': title, 'desc': desc, 'url': url, 'ogtype': ogtype, 'p': p, 'home': home,
         'robots': '  <meta name="robots" content="noindex">\n' if noindex else '',
@@ -476,6 +502,6 @@ def fragment(name):
     return (HERE / 'fragmentos' / name).read_text(encoding='utf-8')
 
 
-env = {'page': page, 'fragment': fragment, 'EMAIL': EMAIL, 'SITE': SITE, 'quote': quote, '__name__': 'luisdesign_pages'}
+env = {'page': page, 'fragment': fragment, 'EMAIL': EMAIL, 'SITE': SITE, 'ROOT': ROOT, 'quote': quote, '__name__': 'luisdesign_pages'}
 for script in sorted((HERE / 'pages').glob('*.py')):
     exec(compile(script.read_text(encoding='utf-8'), str(script), 'exec'), env)
