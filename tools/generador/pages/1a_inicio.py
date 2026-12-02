@@ -490,7 +490,7 @@ INICIO_BLOG = f'''
 '''
 
 page('index.html', 'Luis Vicencio · Diseño de marcas, productos digitales y estrategia',
-     'Diseño marcas que desean moverse: estrategia, identidad y experiencias para tu servicio. Branding, UX Research y productos digitales para pymes y startups en Chile.',
+     'Diseño marcas que desean moverse: estrategia, identidad y experiencias. Branding, UX Research y productos digitales para pymes y startups en Chile.',
      contact=False, canonical='', html_class='home motion v2 inicio', extra_css=['css/home-v2.css', 'css/inicio.css', 'css/portafolio-alt.css', 'css/portafolio-home.css', 'css/landing-b.css'],
      og_image='img/og/inicio.jpg', og_alt='Línea de productos Fuchi Chao: detergente, eliminador de olores y jabón anti olores',
      jsonld=[person_ld(),

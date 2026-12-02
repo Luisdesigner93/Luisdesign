@@ -645,6 +645,32 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 .lab-pair.lab-pair-kh-simbolo { grid-template-columns: 1163fr 757fr; }
 @media (max-width: 47.99em) { .lab-pair.lab-pair-kh, .lab-pair.lab-pair-kh-simbolo { grid-template-columns: minmax(0, 1fr); } }
 .lab-pair.lab-pair-su-b { grid-template-columns: 1363fr 996fr; }
+/* Citrex: pares con la misma altura (columnas proporcionales al ancho/alto de cada imagen).
+   a: logotipo y aplicaciones (1770 × 1083) y formatos (1770 × 2577) */
+.lab-pair.lab-pair-cx-a { grid-template-columns: 1634fr 687fr; }
+/* c: grilla de etiquetado al 70 % y, al 30 %, el bidón de 5 kg sobre líneas diagonales menta como las del fondo de la credencial */
+.lab-pair.lab-pair-cx-c { grid-template-columns: 7fr 3fr; }
+.lab-cx-fondo { display: flex; align-items: center; justify-content: center; border-radius: var(--radius-image); overflow: hidden;
+  /* Encima de las líneas, un degradado del color de fondo: opaco arriba y al 10 % abajo, para que las líneas aparezcan hacia la base */
+  background: linear-gradient(to bottom, #f3f8f7, rgb(243 248 247 / .1)), repeating-linear-gradient(-32deg, #f3f8f7 0 16px, #c6e4de 16px 18.5px); }
+/* El PNG (cuadrado) tiene aire transparente: el bidón ocupa el 67,5 % de su ancho y el 81,7 % de su alto, centrado.
+   Se agranda todo lo posible dejando al menos 20 px entre el bidón y cada borde del panel (unidades del contenedor) */
+.lab-cx-fondo { container-type: size; }
+.lab-cx-fondo img { width: min((100cqw - 40px) / .675, (100cqh - 40px) / .817); max-width: none; flex-shrink: 0; border-radius: 0; }
+@media (max-width: 47.99em) { .lab-cx-fondo { aspect-ratio: 4 / 3; } }
+/* e: fichas técnicas a la izquierda (62 %) y, a la derecha, el balde de 20 kg sobre líneas diagonales del verde de su etiqueta
+   (#A5D2AC), con el mismo degradado que el panel del bidón: el color opaco arriba y al 10 % abajo */
+.lab-pair.lab-pair-cx-e { grid-template-columns: 62fr 38fr; }
+.lab-cx-envases { display: flex; align-items: center; justify-content: center; min-width: 0; border-radius: var(--radius-image); overflow: hidden; container-type: size;
+  background: linear-gradient(to bottom, #a5d2ac, rgb(165 210 172 / .1)), repeating-linear-gradient(-32deg, #a5d2ac 0 16px, #87bf91 16px 18.5px); }
+/* El PNG (1414 × 2000) tiene aire transparente: el balde ocupa el 66,6 % de su ancho y el 63,4 % de su alto, centrado.
+   Se agranda todo lo posible dejando al menos 20 px entre el balde y cada borde del panel */
+.lab-cx-envases img { width: min((100cqw - 40px) / .666, (100cqh - 40px) / .897); max-width: none; flex-shrink: 0; border-radius: 0; }
+@media (max-width: 47.99em) {
+  .lab-pair.lab-pair-cx-e { grid-template-columns: minmax(0, 1fr); }
+  .lab-cx-envases { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 47.99em) { .lab-pair:is(.lab-pair-cx-a, .lab-pair-cx-c) { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 47.99em) { .lab-pair.lab-pair-su { grid-template-columns: minmax(0, 1fr); } }
 /* Texto angosto a la izquierda y el portátil a la derecha, alineados abajo */
 .lab-split.lab-split-tp { grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); align-items: stretch; }

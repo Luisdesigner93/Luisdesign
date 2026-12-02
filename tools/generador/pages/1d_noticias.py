@@ -8,8 +8,8 @@ import re
 _noticias_proyecto = {'Legisnova': 'proyectos/bytequest.html', 'Yomecontrolo': 'proyectos/yomecontrolo.html',
                       'AuditorWeb 21.719': 'proyectos/auditorweb.html'}
 
-_ES = dict(inicio='Inicio', noticias='Blog', volver='Volver al blog', autor='Autor', categoria='Categoría', lang='es')
-_EN = dict(inicio='Home', noticias='Blog', volver='Back to blog', autor='Author', categoria='Category', lang='en')
+_ES = dict(inicio='Inicio', noticias='Blog', volver='Volver al blog', autor='Autor', categoria='Categoría', fecha='Publicado', lang='es')
+_EN = dict(inicio='Home', noticias='Blog', volver='Back to blog', autor='Author', categoria='Category', fecha='Published', lang='en')
 
 # Imagen de portada de las noticias que ya la tienen (archivo en img/noticias/<slug>.webp), con texto alternativo por idioma
 _IMAGEN_PORTADA = {
@@ -79,7 +79,41 @@ _DESC_SEO = {
     ('ley-21719-prepara-tu-web', 'en'): 'Law 21.719 takes effect on December 1, 2026 (a bill seeks to postpone it). Review the forms, cookies and privacy notices on your website.',
     ('metodo-scrum', 'es'): 'Un equipo puede avanzar a toda máquina sin acercarse a lo que necesita el negocio. Por eso, trabajar con metodologías ágiles empieza antes del sprint.',
     ('metodo-scrum', 'en'): 'A team can move at full speed and still miss what the business needs. That is why agile work starts well before organizing a sprint.',
+    ('un-buen-equipo-no-basta', 'es'): 'Reunir talento técnico no garantiza que un proyecto llegue a buen puerto. Por qué la estrategia y la gestión de producto ordenan el camino del equipo.',
+    ('un-buen-equipo-no-basta', 'en'): 'Gathering technical talent does not guarantee a project succeeds. Why strategy and product management set the course for the team.',
+    ('tres-roles-de-producto', 'en'): 'Design goes beyond visuals: how business, brand and digital product connect, and the role a designer and Product Owner plays in each.',
 }  # Se completa al generar cada noticia y alimenta la página del blog
+
+# Fecha de publicación (primer commit de cada artículo) y de última actualización, en ISO 8601
+_FECHAS = {
+    'cuando-trabajar-tu-marca': ('2026-10-29', '2026-10-29'),
+    'un-buen-equipo-no-basta': ('2026-10-29', '2026-10-29'),
+    'tres-roles-de-producto': ('2026-10-29', '2026-10-29'),
+    'metodo-scrum': ('2026-10-29', '2026-10-29'),
+    'ley-21719-prepara-tu-web': ('2026-10-29', '2026-10-30'),
+}
+_MESES = {'es': ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+          'en': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']}
+
+
+def _fecha_legible(iso, lang):
+    a, m, d = (int(x) for x in iso.split('-'))
+    mes = _MESES[lang][m - 1]
+    return f'{mes} {d}, {a}' if lang == 'en' else f'{d} de {mes} de {a}'
+
+
+def _articulo_ld(slug, titulo, desc, etiqueta, palabras, lang, alt):
+    """BlogPosting (schema.org) con autor, fechas e imagen, para Google y buscadores con IA."""
+    url = SITE + (f'en/noticias/{slug}.html' if lang == 'en' else f'noticias/{slug}.html')
+    publicado, actualizado = _FECHAS[slug]
+    ld = {'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': titulo, 'description': desc,
+          'url': url, 'mainEntityOfPage': url, 'datePublished': publicado, 'dateModified': actualizado,
+          'author': {'@type': 'Person', '@id': PERSON_ID, 'name': 'Luis Vicencio', 'url': SITE},
+          'publisher': {'@id': PERSON_ID}, 'articleSection': etiqueta, 'wordCount': palabras,
+          'inLanguage': 'en' if lang == 'en' else 'es-CL'}
+    if alt:
+        ld['image'] = {'@type': 'ImageObject', 'url': SITE + f'img/noticias/{slug}.webp', 'width': 1672, 'height': 941}
+    return ld
 
 
 def _noticia(slug, titulo, bajada, cuerpo, etiqueta, idioma=_ES):
@@ -107,6 +141,7 @@ def _noticia(slug, titulo, bajada, cuerpo, etiqueta, idioma=_ES):
               <dl class="noticia-meta">
                 <div><dt>{idioma['autor']}</dt><dd>Luis Vicencio</dd></div>
                 <div><dt>{idioma['categoria']}</dt><dd>{etiqueta}</dd></div>
+                <div><dt>{idioma['fecha']}</dt><dd><time datetime="{_FECHAS[slug][0]}">{_fecha_legible(_FECHAS[slug][0], idioma['lang'])}</time></dd></div>
               </dl>
             </div>
             <a class="pl-scroll noticia-bajar" href="#{bajar_a}" aria-label="{bajar_txt}"><span class="noticia-ovalo" aria-hidden="true"></span></a>
@@ -130,7 +165,9 @@ def _noticia(slug, titulo, bajada, cuerpo, etiqueta, idioma=_ES):
                cta_lead='Let’s schedule a meeting to talk about what is happening with your brand and where you want to take it. The budget comes after we talk.') if en else {}
     # Título para buscadores: con la firma solo si cabe en 70 caracteres; descripción propia si la bajada es muy larga
     titulo_seo = f'{titulo} · Luis Vicencio' if len(titulo) + 16 <= 70 else titulo
-    page(path, titulo_seo, _DESC_SEO.get((slug, idioma['lang']), bajada), body=body, current='noticias', contact=False, html_class='motion inicio', extra_css=['css/inicio.css'],
+    desc = _DESC_SEO.get((slug, idioma['lang']), bajada)
+    page(path, titulo_seo, desc, body=body, current='noticias', contact=False, html_class='motion inicio', extra_css=['css/inicio.css'],
+         ogtype='article', jsonld=[_articulo_ld(slug, titulo, desc, etiqueta, palabras, idioma['lang'], alt)],
          lang=idioma['lang'], alternates=alternos if en else {'es-CL': f'noticias/{slug}.html', 'en': f'en/noticias/{slug}.html', 'x-default': f'noticias/{slug}.html'}, **cta)
 
 
@@ -297,7 +334,9 @@ def _pagina_blog(idioma):
 '''
     path = 'en/blog.html' if en else 'blog.html'
     titulo_seo = 'Blog on brand and digital product · Luis Vicencio' if en else 'Blog de marca y producto digital · Luis Vicencio'
-    page(path, titulo_seo, intro, body=body, current='noticias', contact=False, html_class='motion inicio',
+    desc_seo = ('Articles on branding, digital product, Scrum and Chile’s data protection law, from the work of designer and Product Owner Luis Vicencio.' if en
+                else 'Artículos sobre branding, producto digital, Scrum y la Ley 21.719, desde la experiencia del diseñador y Product Owner Luis Vicencio.')
+    page(path, titulo_seo, desc_seo, body=body, current='noticias', contact=False, html_class='motion inicio',
          extra_css=['css/inicio.css', 'css/blog.css'], lang=lang,
          alternates={'es-CL': 'blog.html', 'en': 'en/blog.html', 'x-default': 'blog.html'})
 

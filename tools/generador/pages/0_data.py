@@ -142,6 +142,22 @@ PROJECTS = [
                  img('khronos', '09-tipografia.jpg', 2000, 970, 'Muestra tipográfica de Khronos: letras serif slab en blanco y amarillo sobre fondo naranja, en versión gruesa y delgada.', 'Tipografía.'),
                  img('khronos', '10-simbolo.jpg', 2000, 1719, 'Construcción del símbolo de Khronos: un reloj de arena crema sobre naranja trazado con diagonales y ejes, con la nota «Nuestro símbolo es el tiempo, el cual debe ser usado junto al logo a través de los diversos puntos de contacto de la marca».', 'Construcción del símbolo.'),
                  img('khronos', '11-ilustracion.jpg', 1514, 2000, 'Ilustración en naranja de un reloj de arena con un lúpulo en la parte superior y la arena cayendo, con textura de grabado sobre fondo crema.', 'Ilustración del reloj de arena con lúpulo.')]),
+    dict(slug='citrex', cats=['marcas'], landing='marcas', title='Citrex', mark='Cx', kind='Productos químicos industriales · Rebranding y packaging', year='2021', featured=False,
+         summary='Rebranding para Citrex Chile, que desarrolla productos de limpieza, desinfección y aditivos para la industria. Una identidad más clara y un sistema de etiquetas para que cada producto se distinga a simple vista, también en bodega.',
+         tags=['Identidad', 'Packaging'], role='Rebranding, manual de marca y sistema de etiquetas', client='Citrex Chile', team='Con Hans Kohnenkamp',
+         # El orden en la página del caso lo fija 4l_citrex.py
+         images=[img('citrex', '12-portada-bidon.jpg', 1200, 1500, 'Bidón de 5 kg de Anolex de Citrex sobre un fondo claro con líneas diagonales menta.', 'Bidón Anolex.'),
+                 img('citrex', '01-logotipo-aplicaciones.jpg', 1770, 1083, 'Logotipo de Citrex y su isotipo CX en blanco, azul marino y turquesa sobre fondos de la paleta, con el tagline «Mejores prácticas, nuevos productos».', 'Logotipo e isotipo.'),
+                 img('citrex', '02-paleta-colores.jpg', 1770, 844, 'Paleta de Citrex: azul marino 289 C, verde petróleo 7722 C, turquesa 3262 C y amarillo 1345 C, con sus valores Hex, RGB y CMYK, más blanco, dos grises y negro.', 'Paleta de colores.'),
+                 img('citrex', '03-construccion-logotipo.jpg', 1770, 1181, 'Manual de marca de Citrex abierto en la construcción del logotipo y del isotipo CX, trazados sobre una retícula turquesa.', 'Construcción del logotipo.'),
+                 img('citrex', '04-formatos-logotipo.jpg', 1770, 2577, 'Página del manual de marca con los formatos del logotipo: horizontal, reducido o isotipo, etiqueta vertical, cuadrado o avatar y favicon.', 'Formatos del logotipo.'),
+                 img('citrex', '05-credencial.jpg', 1770, 1475, 'Credencial y cinta de Citrex en turquesa y azul marino, con el logotipo y el tagline «Mejores prácticas, nuevos productos».', 'Credencial.'),
+                 img('citrex', '06-grilla-etiquetado.jpg', 1770, 1179, 'Manual de marca abierto en la grilla de etiquetado de productos industriales, con la etiqueta de Trex D CIP en dos tamaños.', 'Grilla de etiquetado.'),
+                 img('citrex', '07-fichas-tecnicas.jpg', 1770, 1895, 'Fichas técnicas de Anolex y Reversan con el producto, sus parámetros fisicoquímicos, descripción y características.', 'Fichas técnicas.'),
+                 img('citrex', '08-bidon-anolex.png', 1999, 2000, 'Bidón de 5 kg de Anolex, desinfectante listo para usar de Citrex, con etiqueta blanca, franja turquesa y sello «Listo para usar».', 'Etiqueta Anolex.'),
+                 img('citrex', '09-balde-vitatrex.png', 1414, 2000, 'Balde azul de 20 kg de Vitatrex, aditivo alimenticio en base a ácidos orgánicos, con etiqueta de franja verde.', 'Etiqueta Vitatrex.'),
+                 img('citrex', '11-linea-aseo-desinfeccion.jpg', 1770, 500, 'Familia de aseo y desinfección de Citrex: Anolex, Reversan, Trex D Olex y Trex D CIP en tambores, baldes y bidones, junto a personal sanitizando con trajes de protección.', 'Familia aseo y desinfección.'),
+                 img('citrex', '10-linea-productos.jpg', 1770, 2124, 'Línea de productos Citrex en bidones y tambores, ordenada en cuatro categorías: aseo y desinfección, higiene y cuidado personal, tratamiento de olores y aditivos alimenticios.', 'Línea de productos por categoría.')]),
 ]
 
 # LAB*502: si falta alguna imagen en img/proyectos/lab502/, se omite en vez de dejar un enlace roto

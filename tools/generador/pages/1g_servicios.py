@@ -145,4 +145,10 @@ _lb_body = ('''    <section class="lb-sec lb-desafio frame-grid" id="desafio" ar
 page('servicios.html', 'Servicios de branding, producto digital y web · Luis Vicencio',
      'Branding estratégico y diseño de productos digitales para empresas y equipos en crecimiento. Más de 8 años de experiencia. Agendemos una conversación.',
      body=_lb_body, current='servicios', contact=False, html_class='motion inicio lb', extra_css=['css/inicio.css', 'css/landing-b.css'],
-     og_image='img/og/inicio.jpg', og_alt='Línea de productos Fuchi Chao: detergente, eliminador de olores y jabón anti olores')
+     og_image='img/og/inicio.jpg', og_alt='Línea de productos Fuchi Chao: detergente, eliminador de olores y jabón anti olores',
+     jsonld=[{'@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': SITE + '#servicio',
+              'name': 'Luis Vicencio · Diseño de marcas y productos digitales', 'url': SITE + 'servicios.html',
+              'founder': {'@id': PERSON_ID}, 'areaServed': {'@type': 'Country', 'name': 'Chile'},
+              'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'Servicios',
+                                  'itemListElement': [{'@type': 'Offer', 'itemOffered': {k: v for k, v in service_ld(t, d, 'servicios.html').items() if k != '@context'}}
+                                                      for t, d, c in _lb_servicios]}}])
