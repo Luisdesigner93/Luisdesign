@@ -843,33 +843,6 @@ document.querySelectorAll('[data-year]').forEach((node) => { node.textContent = 
   window.addEventListener('pl:title-move', () => { heroPath(); heroStopAt(); request(); }); // el titular se desplaza con el scroll
 })();
 
-// Inicio: el cursor es un círculo del color destacado que sigue al puntero y crece sobre enlaces y botones.
-// Solo con mouse o trackpad; en pantallas táctiles se mantiene el comportamiento normal.
-(function initHomeCursor() {
-  if (!document.querySelector('.pl-hero') || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const dot = document.createElement('span');
-  dot.className = 'pl-cursor';
-  dot.setAttribute('aria-hidden', 'true');
-  document.body.append(dot);
-  document.documentElement.classList.add('has-cursor');
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let x = -100; let y = -100; let cx = x; let cy = y; let running = false;
-  function frame() {
-    cx += (x - cx) * (still ? 1 : 0.28);
-    cy += (y - cy) * (still ? 1 : 0.28);
-    dot.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-    running = Math.abs(x - cx) > 0.1 || Math.abs(y - cy) > 0.1;
-    if (running) requestAnimationFrame(frame);
-  }
-  window.addEventListener('mousemove', (e) => {
-    x = e.clientX; y = e.clientY;
-    if (!dot.classList.contains('is-visible')) { cx = x; cy = y; dot.classList.add('is-visible'); }
-    dot.classList.toggle('is-hover', !!e.target.closest('a, button, summary, [role="button"], label'));
-    if (!running) { running = true; requestAnimationFrame(frame); }
-  }, { passive: true });
-  document.addEventListener('mouseleave', () => dot.classList.remove('is-visible'));
-})();
-
 // Inicio: las líneas de los titulares animados (hero y contacto) se desplazan en horizontal con el scroll, siguiéndolo
 // con suavidad (la primera y la tercera hacia la izquierda; la marcada con data-dir="1", hacia la derecha).
 // El del hero se mueve desde el inicio de la página; los demás desde que entran en pantalla, y aparecen línea a línea.
@@ -956,16 +929,11 @@ document.querySelectorAll('[data-year]').forEach((node) => { node.textContent = 
   const note = document.getElementById('pl-form-note');
   const submit = form.querySelector('button[type="submit"]');
   const enIngles = document.documentElement.lang.startsWith('en');
-  // Con el popup abierto se usa el cursor del sistema (el anillo queda detrás del popup)
-  let teniaCursor = false;
   const abrir = () => {
-    teniaCursor = document.documentElement.classList.contains('has-cursor');
-    document.documentElement.classList.remove('has-cursor');
     dialog.showModal();
     dialog.dispatchEvent(new Event('pl:abierto'));
     if (!form.hidden) form.querySelector('input').focus({ preventScroll: true });
   };
-  dialog.addEventListener('close', () => { if (teniaCursor) document.documentElement.classList.add('has-cursor'); });
   // Todo enlace de contacto de la página abre el popup: encabezado, menú de celular, artículos y llamados a la acción
   document.querySelectorAll('a[href$="#contacto"], .ideas-cta, [data-abrir-contacto]').forEach((link) => {
     link.addEventListener('click', (event) => { event.preventDefault(); abrir(); });
