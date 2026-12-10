@@ -1,5 +1,20 @@
 'use strict';
 
+// Conversiones (Google Analytics 4, que las comparte con Google Ads). Solo se envían si la persona aceptó el aviso de
+// cookies: sin consentimiento gtag.js no se carga y el evento queda en la cola local sin salir del navegador.
+function medirConversion(evento, datos = {}) {
+  if (typeof window.gtag === 'function') window.gtag('event', evento, datos);
+}
+
+// Clics en WhatsApp, correo y teléfono, en cualquier parte del sitio
+document.addEventListener('click', (e) => {
+  const enlace = e.target.closest('a[href^="https://wa.me/"], a[href^="mailto:"], a[href^="tel:"]');
+  if (!enlace) return;
+  const href = enlace.getAttribute('href');
+  const evento = href.startsWith('https://wa.me/') ? 'contacto_whatsapp' : href.startsWith('mailto:') ? 'contacto_correo' : 'contacto_telefono';
+  medirConversion(evento, { ubicacion: enlace.closest('header, footer, dialog, main section')?.id || location.pathname });
+});
+
 // Header fijo: expone su altura en --header-h para que los elementos sticky se ubiquen debajo.
 (function initHeader() {
   const header = document.querySelector('.site-header');
@@ -1051,7 +1066,11 @@ document.querySelectorAll('[data-year]').forEach((node) => { node.textContent = 
       const datos = await respuesta.json();
       note.textContent = datos.mensaje;
       note.classList.toggle('is-error', !datos.ok);
-      if (datos.ok) { form.reset(); pintarContador(false); }
+      if (datos.ok) {
+        medirConversion('generate_lead', { metodo: 'formulario' });
+        form.reset();
+        pintarContador(false);
+      }
     } catch (error) {
       note.textContent = textos.fallo;
       note.classList.add('is-error');
@@ -1324,6 +1343,7 @@ document.querySelectorAll('[data-year]').forEach((node) => { node.textContent = 
       const r = await fetch(raiz.dataset.endpoint, { method: 'POST', body: cuerpo, credentials: 'omit' });
       const datos = await r.json();
       if (datos.ok) {
+        medirConversion('agendar_reunion', { metodo: 'reunion' });
         raiz.querySelector('[data-listo]').textContent = t.listo(elegido.texto);
         verVista('listo');
         vistas.listo.focus({ preventScroll: true });

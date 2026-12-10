@@ -21,3 +21,6 @@ venv/
 
 # Configuración real del formulario de contacto (vive en el servidor, fuera de public_html)
 luisdesign-config.php
+
+# Entregables y documentos de clientes generados localmente (cotizaciones, firmas): nunca van al repositorio
+Claude outputs/
