@@ -30,7 +30,11 @@ _lb_iconos_servicio = SERVICIOS_ICONOS
 def _lb_servicio(i, titulo, texto, chips):
     check = '<svg class="icon" aria-hidden="true"><use href="{p}img/icons.svg#i-check"/></svg>'
     lista = ''.join(f'<li>{check}<span>{c}</span></li>' for c in chips)
-    return (f'\n          <li class="lb-servicio"><span class="lb-servicio-num">0{i}</span><h3>{titulo}</h3><p>{texto}</p>'
+    # Artículos del blog relacionados con el servicio (_POSTS_POR_SERVICIO en 1d_noticias.py)
+    posts = _POSTS_POR_SERVICIO.get(titulo, [])
+    blog = (f'<p class="lb-servicio-blog"><span>Del blog</span>'
+            + ''.join(f'<a href="{{p}}noticias/{s}.html">{_TITULOS[s][0]}</a>' for s in posts) + '</p>') if posts else ''
+    return (f'\n          <li class="lb-servicio" id="{_ancla_servicio(titulo)}"><span class="lb-servicio-num">0{i}</span><h3>{titulo}</h3><p>{texto}</p>{blog}'
             f'<button class="btn lb-agregar" type="button" data-agregar="{titulo}" data-icono="{_lb_iconos_servicio[titulo]}"><span class="lb-agregar-mas" aria-hidden="true">+</span>{check}'
             f'<span data-agregar-txt>Agregar</span><span class="sr-only"> {titulo}</span></button>'
             f'<div class="lb-incluye"><ul id="incluye-{i}" aria-label="Incluye en {titulo}">{lista}</ul>'

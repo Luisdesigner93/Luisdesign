@@ -103,6 +103,11 @@
 .lb-servicio-num { justify-self: start; padding: 3px 8px; border-radius: var(--radius-sm); background: var(--c-txt); color: var(--c-bg); font-family: var(--mono); font-size: var(--label-size); }
 .lb-servicio h3 { color: var(--c-txt); font-size: clamp(26px, 2.4vw, 36px); font-weight: 500; line-height: 1.08; letter-spacing: -.035em; }
 .lb-servicio > p { color: var(--c-txt); font-family: var(--mono); font-size: 13px; line-height: 1.6; opacity: .82; }
+.lb-servicio { scroll-margin-top: 112px; }
+.lb-servicio > .lb-servicio-blog { display: grid; gap: var(--space-1); font-size: 12px; opacity: 1; }
+.lb-servicio-blog span { opacity: .6; text-transform: uppercase; letter-spacing: .06em; font-size: 11px; }
+.lb-servicio-blog a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.lb-servicio-blog a:hover { text-decoration-color: var(--lima-deep); }
 .lb-servicio .lb-agregar { justify-self: start; gap: var(--space-2); min-width: 132px; background: var(--c-btn); color: var(--c-btn-txt); box-shadow: none; }
 .lb-servicio .lb-agregar:hover { background: var(--c-sel); color: var(--c-sel-txt); }
 .lb-servicio.is-elegido .lb-agregar { background: var(--c-sel); color: var(--c-sel-txt); }
@@ -136,6 +141,7 @@
 @media (min-width: 40em) {
   .lb-servicios-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lb-servicio { grid-row: span 5; grid-template-rows: subgrid; }
+  .lb-servicio:has(> .lb-servicio-blog) { grid-row: span 6; } /* fila extra para los artículos del blog */
 }
 @media (min-width: 75em) { .lb-servicios-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 40em) {

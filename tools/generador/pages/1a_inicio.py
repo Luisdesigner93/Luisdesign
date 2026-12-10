@@ -435,6 +435,8 @@ _noticias_complementarias = [
      'Desde el inicio acordamos prioridades, responsables y entregables, y reviso las señales de alerta en cada sprint para corregir el rumbo a tiempo.'),
     ('noticias/ley-21719-prepara-tu-web.html', 'Normativa', 'Ley 21.719 prepara tu web ante multas',
      'La Ley 21.719 está prevista para entrar en vigor a fines de 2026. Revisa formularios, cookies y avisos de privacidad de tu web antes de esa fecha.'),
+    ('noticias/microsoft-clarity-tu-web.html', 'Analítica web', 'Microsoft Clarity: mira cómo usan tu web de verdad',
+     'Google Analytics te dice cuántas personas llegan. Clarity te muestra qué hacen cuando llegan: dónde hacen clic, hasta dónde bajan y en qué punto se frustran y se van.'),
 ]
 
 
@@ -446,6 +448,8 @@ _IMAGEN_COMPLEMENTARIA = {
                                    'Mano sosteniendo un lápiz frente a paneles de vidrio translúcido y uno verde lima.'),
     'noticias/ley-21719-prepara-tu-web.html': ('img/noticias/ley-21719-prepara-tu-web.webp',
                                    'Balanza de justicia, un computador y un documento sobre bloques de concreto, junto a paneles de vidrio y un panel verde lima.'),
+    'noticias/microsoft-clarity-tu-web.html': ('img/noticias/microsoft-clarity-tu-web.webp',
+                                   'Mapa de calor de Microsoft Clarity sobre la página de proyectos de luisdesign.cl, con los clics concentrados en los filtros de servicio y disciplina.'),
     'noticias/un-buen-equipo-no-basta.html': ('img/noticias/un-buen-equipo-no-basta.webp',
                                    'Cuatro personas reunidas alrededor de un computador sobre bloques de concreto, entre paneles de vidrio y un panel verde lima.'),
 }
@@ -584,6 +588,12 @@ _EN_TEXTOS = [
      'alt="A justice scale, a laptop and a document on concrete blocks, beside glass panels and a lime green panel."'),
     ('alt="Mano sosteniendo un lápiz frente a paneles de vidrio translúcido y uno verde lima."',
      'alt="A hand holding a pencil in front of translucent glass panels and a lime green one."'),
+    ('>Analítica web</p>', '>Web analytics</p>'),
+    ('>Microsoft Clarity: mira cómo usan tu web de verdad</a>', '>Microsoft Clarity: see how people really use your website</a>'),
+    ('Google Analytics te dice cuántas personas llegan. Clarity te muestra qué hacen cuando llegan: dónde hacen clic, hasta dónde bajan y en qué punto se frustran y se van.',
+     'Google Analytics tells you how many people arrive. Clarity shows you what they do once they are there: where they click, how far they scroll and where they get frustrated and leave.'),
+    ('alt="Mapa de calor de Microsoft Clarity sobre la página de proyectos de luisdesign.cl, con los clics concentrados en los filtros de servicio y disciplina."',
+     'alt="Microsoft Clarity heatmap over the projects page of luisdesign.cl, with clicks concentrated on the service and discipline filters."'),
     ('>Diseñador digital.<', '>Digital designer.<'),
     # Contacto y diálogo
     ('Conversemos (WhatsApp, se abre en una pestaña nueva)', 'Let’s talk (WhatsApp, opens in a new tab)'),
