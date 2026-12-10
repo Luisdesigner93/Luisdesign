@@ -1363,6 +1363,7 @@ document.querySelectorAll('[data-year]').forEach((node) => { node.textContent = 
   const nombres = barra.querySelector('[data-proyecto-nombres]');
   const enlace = barra.querySelector('[data-servicio]');
   const aviso = seccion.querySelector('[data-proyecto-aviso]');
+  const enIngles = document.documentElement.lang.startsWith('en');
   const elegidos = new Set();
   const piezas = new Map();
   const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -1468,7 +1469,7 @@ document.querySelectorAll('[data-year]').forEach((node) => { node.textContent = 
     botones.forEach((b) => {
       const activo = elegidos.has(b.dataset.agregar);
       b.closest('.lb-servicio').classList.toggle('is-elegido', activo);
-      b.querySelector('[data-agregar-txt]').textContent = activo ? 'Agregado' : 'Agregar';
+      b.querySelector('[data-agregar-txt]').textContent = activo ? (enIngles ? 'Added' : 'Agregado') : (enIngles ? 'Add' : 'Agregar');
     });
     combos.forEach((c) => {
       const partes = c.dataset.combo.split('|');
@@ -1477,7 +1478,7 @@ document.querySelectorAll('[data-year]').forEach((node) => { node.textContent = 
     enlace.dataset.servicio = texto;
     mostrarBarra(lista);
     document.documentElement.classList.toggle('lb-con-proyecto', lista.length > 0);
-    aviso.textContent = lista.length ? `Tu proyecto: ${texto}` : 'Selección vacía';
+    aviso.textContent = lista.length ? `${enIngles ? 'Your project' : 'Tu proyecto'}: ${texto}` : (enIngles ? 'Selection cleared' : 'Selección vacía');
   }
 
   botones.forEach((b) => b.addEventListener('click', () => {

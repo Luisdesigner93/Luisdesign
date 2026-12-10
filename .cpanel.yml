@@ -1,8 +1,16 @@
 ---
 # Despliegue desde cPanel (Git™ Version Control): copia solo los archivos del sitio a public_html.
 # No copia tools/, README.md, index-v2.html ni alternativa-portafolio.html.
+# cp no borra en el servidor lo que se eliminó del repositorio: las páginas retiradas se listan abajo
+# (cada una tiene su redirección 301 en .htaccess). ${DEPLOYPATH:?} detiene el despliegue si la variable quedara vacía.
 deployment:
   tasks:
     - export DEPLOYPATH=$HOME/public_html/
+    - /bin/rm -f ${DEPLOYPATH:?}servicios.html ${DEPLOYPATH:?}producto-digital.html ${DEPLOYPATH:?}proyectos.html ${DEPLOYPATH:?}piloto.html ${DEPLOYPATH:?}en/digital-product.html
+    - /bin/rm -f ${DEPLOYPATH:?}noticias/modalidad-de-trabajo.html ${DEPLOYPATH:?}noticias/productos-con-ia.html ${DEPLOYPATH:?}en/noticias/modalidad-de-trabajo.html ${DEPLOYPATH:?}en/noticias/productos-con-ia.html
+    - /bin/rm -f ${DEPLOYPATH:?}proyectos/uvenergy.html ${DEPLOYPATH:?}proyectos/uv-energy.html ${DEPLOYPATH:?}proyectos/builder-app.html
+    - /bin/rm -rf ${DEPLOYPATH:?}_interno
+    # Hojas CSS unidas de versiones anteriores (css/u-<huella>.css): se borran y se copian las actuales
+    - /bin/rm -f ${DEPLOYPATH:?}css/u-*.css
     - /bin/cp -R css js img fonts en contacto noticias proyectos $DEPLOYPATH
-    - /bin/cp .htaccess index.html 404.html privacidad.html sobre-mi.html servicios.html blog.html googlecfaefa6ff69d546e.html robots.txt sitemap.xml llms.txt favicon.png favicon.svg apple-touch-icon.png $DEPLOYPATH
+    - /bin/cp .htaccess index.html inicio.html 404.html privacidad.html sobre-mi.html blog.html googlecfaefa6ff69d546e.html robots.txt sitemap.xml llms.txt favicon.png favicon.svg apple-touch-icon.png $DEPLOYPATH

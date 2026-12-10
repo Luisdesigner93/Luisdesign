@@ -116,6 +116,6 @@ _pj_body = f'''    <section class="pj-head frame-grid" aria-labelledby="page-tit
     <script src="{{p}}js/proyectos.js" defer></script>
 '''
 
-page('proyectos/index.html', 'Proyectos de branding, diseño web y producto digital · Luis Vicencio',
+page('proyectos/index.html', 'Proyectos de branding, web y producto digital · Luis Vicencio',
      'Casos de estudio de Luis Vicencio: identidad visual, estrategia de marca, sitios web y productos digitales para pymes y empresas en Chile.',
      body=_pj_body, current='proyectos', contact=False, html_class='motion inicio caso', extra_css=['css/inicio.css'])
