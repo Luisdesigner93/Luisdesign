@@ -9,21 +9,19 @@
 
 ## Servicios
 
-- [Estrategia de marca](https://luisdesign.cl/servicios): Para que te elijan por algo más que el precio. Defino qué te diferencia y cómo explicarlo para que tus clientes entiendan por qué comprarte. Incluye: Diagnóstico de marca, Análisis de competencia, Definición de audiencias, Modelo de negocio, Propuesta de valor, Posicionamiento, Personalidad y tono de voz, Mensajes clave, Experiencia de marca, Mapa de puntos de contacto, Documento de estrategia.
-- [Identidad de marca](https://luisdesign.cl/servicios): Para que tu empresa inspire confianza desde el primer vistazo. Tu equipo tendrá un sistema claro y dejará de improvisar cada pieza. Incluye: Logotipo y variantes, Paleta de color, Sistema tipográfico, Iconografía, Elementos gráficos, Design System, Manual de marca, Papelería, Plantillas para RRSS, Packaging.
-- [Diseño de producto](https://luisdesign.cl/servicios): Creo o evoluciono productos digitales que responden a necesidades reales y mejoran la experiencia. Incluye: Investigación de usuarios, Mapa de experiencia, Arquitectura de información, Flujos de usuario, Wireframes, Diseño de interfaces, Prototipo interactivo, Design System, Especificaciones para desarrollo, Planificación de desarrollo.
-- [Páginas web](https://luisdesign.cl/servicios): Diseño sitios claros y funcionales que presentan tu negocio y facilitan que te contacten. Incluye: Estructura del sitio, Wireframes, Diseño web, Versión móvil, Prototipo navegable, Desarrollo del sitio, Tienda online, WooCommerce, Agendamiento online, Formulario de contacto, SEO inicial, Analítica, Cumplimiento Ley 21.719, Publicación.
+- [Estrategia de marca](https://luisdesign.cl/#servicio-estrategia-de-marca): Para que te elijan por algo más que el precio. Defino qué te diferencia y cómo explicarlo para que tus clientes entiendan por qué comprarte. Incluye: Diagnóstico de marca, Análisis de competencia, Definición de audiencias, Modelo de negocio, Propuesta de valor, Posicionamiento, Personalidad y tono de voz, Mensajes clave, Experiencia de marca, Mapa de puntos de contacto, Documento de estrategia.
+- [Identidad de marca](https://luisdesign.cl/#servicio-identidad-de-marca): Para que tu empresa inspire confianza desde el primer vistazo. Tu equipo tendrá un sistema claro y dejará de improvisar cada pieza. Incluye: Logotipo y variantes, Paleta de color, Sistema tipográfico, Iconografía, Elementos gráficos, Design System, Manual de marca, Papelería, Plantillas para RRSS, Packaging.
+- [Diseño de producto](https://luisdesign.cl/#servicio-diseno-de-producto): Creo o evoluciono productos digitales que responden a necesidades reales y mejoran la experiencia. Incluye: Investigación de usuarios, Mapa de experiencia, Arquitectura de información, Flujos de usuario, Wireframes, Diseño de interfaces, Prototipo interactivo, Design System, Especificaciones para desarrollo, Planificación de desarrollo.
+- [Páginas web](https://luisdesign.cl/#servicio-paginas-web): Diseño sitios claros y funcionales que presentan tu negocio y facilitan que te contacten. Incluye: Estructura del sitio, Wireframes, Diseño web, Versión móvil, Prototipo navegable, Desarrollo del sitio, Tienda online, WooCommerce, Agendamiento online, Formulario de contacto, SEO inicial, Analítica, Cumplimiento Ley 21.719, Publicación.
 
 ## Proyectos
 
 - [Fuchi Chao](https://luisdesign.cl/proyectos/fuchi-chao): Productos para mascotas · Naming, identidad y estrategia, 2021 y 2023. De una fórmula industrial a una marca que los petlovers hacen suya. Naming, identidad y etiquetas en 2021; estrategia de marca en 2023. Hoy está en tiendas veterinarias, plataformas en línea y exposiciones de mascotas.
-- [Bytequest](https://luisdesign.cl/proyectos/bytequest): Marca y producto · Soluciones con IA, 2025 – 2026. Marca y producto con un mismo criterio: la identidad de Bytequest y tres productos de IA para organizaciones con procesos complejos.
 - [LAB*502](https://luisdesign.cl/proyectos/lab502): Laboratorio fotográfico · Estrategia e identidad, 2023. De una tienda de insumos a un laboratorio creativo con propósito: una marca que le dio al norte una forma de mirarse.
 - [Bowraps](https://luisdesign.cl/proyectos/bowraps): Comida saludable · Naming e identidad visual, 2022. Naming e identidad visual para una marca de wraps y bowls frescos, hoy en funcionamiento en Viña del Mar.
 - [Sustentando](https://luisdesign.cl/proyectos/sustentando): Consultoría en calidad · Branding y web, 2022 – 2026. Desde 2022 acompaño a Sustentando como aliado estratégico. Partimos por entender sus necesidades y fuimos escalando el servicio hasta consolidar una comunicación que eleva el valor percibido de su trabajo.
 - [Yomecontrolo](https://luisdesign.cl/proyectos/yomecontrolo): Salud preventiva · Marca y UX/UI, 2023 – 2024. Estrategia, experiencia y expresión de marca para Yomecontrolo, una startup chilena de salud preventiva. Una marca que deja atrás la carga negativa de ir al médico y acompaña a las personas a cuidar su salud mucho antes de que llegue la enfermedad.
 - [Temporis Pro](https://luisdesign.cl/proyectos/temporis-pro): Plataforma industrial B2B · Marca y producto, 2026. De datos dispersos a una operación conectada: la marca y la definición de producto de Temporis Pro, una plataforma que unificó dos soluciones industriales en una sola oferta.
-- [AuditorWeb 21.719](https://luisdesign.cl/proyectos/auditorweb): Producto digital, 2026. Auditor automatizado que revisa 30 controles de cumplimiento de la Ley de Protección de Datos Personales y entrega un plan de acción priorizado.
 - [Botes Salvavidas de Valparaíso](https://luisdesign.cl/proyectos/botes-salvavidas): Comunicación · Web y redes, 2023 y 2025. Una estrategia de comunicación para que Valparaíso reconozca la labor de rescate que los Botes Salvavidas cumplen cada día.
 - [Cerveza Khronos](https://luisdesign.cl/proyectos/khronos): Cerveza artesanal · Rebranding y packaging, 2023. Rebranding para una cervecería artesanal nacida en las bierfest. Buscamos el sentido de su nombre en su raíz griega, khronos, tiempo, y lo convertimos en el concepto que guía la marca: tómate el tiempo.
 - [Citrex](https://luisdesign.cl/proyectos/citrex): Productos químicos industriales · Rebranding y packaging, 2021. Rebranding para Citrex Chile, que desarrolla productos de limpieza, desinfección y aditivos para la industria. Una identidad más clara y un sistema de etiquetas para que cada producto se distinga a simple vista, también en bodega.
@@ -45,6 +43,8 @@
 
 ## Optional
 
+- [Services (English)](https://luisdesign.cl/en/)
+- [Home (English)](https://luisdesign.cl/en/inicio)
 - [About me (English)](https://luisdesign.cl/en/sobre-mi)
 - [Blog (English)](https://luisdesign.cl/en/blog)
 - [Política de privacidad](https://luisdesign.cl/privacidad)

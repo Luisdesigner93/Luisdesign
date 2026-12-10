@@ -19,10 +19,28 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+  # No exponer archivos ocultos, herramientas locales ni documentación del repositorio (antes que cualquier
+  # redirección: así /_interno/x.html responde 403 directo y no pasa antes por un 301)
+  RewriteRule (^|/)\. - [F,L]
+  RewriteRule ^(tools|_interno|\.claude)(/|$) - [F,L]
+  RewriteRule ^(README\.md|\.gitignore)$ - [F,L]
+
   # Páginas eliminadas o movidas (no se rompen enlaces ya compartidos)
   RewriteRule ^proyectos\.html$ /proyectos/ [R=301,L]
+  # Servicios es la portada: /servicios y /servicios.html redirigen a la raíz (se conserva el #ancla)
+  RewriteRule ^servicios(\.html)?$ / [R=301,L]
   RewriteRule ^producto-digital(\.html)?$ / [R=301,L]
   RewriteRule ^en/digital-product(\.html)?$ / [R=301,L]
+  # Páginas eliminadas que Search Console reportaba como 404: cada una va a su reemplazo más cercano
+  RewriteRule ^proyectos/builder-app(\.html)?$ /proyectos/lab502 [R=301,L]
+  RewriteRule ^proyectos/uv-?energy(\.html)?$ /proyectos/ [R=301,L]
+  RewriteRule ^noticias/(modalidad-de-trabajo|productos-con-ia)(\.html)?$ /blog [R=301,L]
+  RewriteRule ^en/noticias/(modalidad-de-trabajo|productos-con-ia)(\.html)?$ /en/blog [R=301,L]
+  RewriteRule ^piloto(\.html)?$ / [R=301,L]
+  # Direcciones del sitio anterior en WordPress que Google aún conoce
+  RewriteRule ^contact/?$ /#conversemos [R=301,L,NE]
+  RewriteRule ^features/?$ / [R=301,L]
+  RewriteRule ^(category|tag)/ /blog [R=301,L]
 
   # Archivo de verificación de Google Search Console: se sirve tal cual, sin la redirección a la URL sin .html
   RewriteRule ^google[0-9a-f]+\.html$ - [L]
@@ -38,10 +56,6 @@ ErrorDocument 404 /404.html
   RewriteCond %{REQUEST_FILENAME}.html -f
   RewriteRule ^(.+)$ $1.html [L]
 
-  # No exponer archivos ocultos, herramientas locales ni documentación del repositorio
-  RewriteRule (^|/)\. - [F,L]
-  RewriteRule ^(tools|_interno|\.claude)(/|$) - [F,L]
-  RewriteRule ^(README\.md|\.gitignore)$ - [F,L]
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -56,14 +70,12 @@ ErrorDocument 404 /404.html
   Header always unset X-Powered-By
   Header unset X-Powered-By
 
-  # Caché: HTML siempre revalidado; CSS/JS una semana; fuentes e imágenes un año
+  # Caché: HTML siempre revalidado; CSS, JS, fuentes e imágenes un año. El CSS unido (css/u-<huella>.css) cambia de nombre
+  # y el JS lleva ?v=<huella> cuando cambia su contenido (build.py), así una publicación nueva nunca usa archivos viejos
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
-  <FilesMatch "\.(css|js)$">
-    Header set Cache-Control "public, max-age=604800"
-  </FilesMatch>
-  <FilesMatch "\.(woff2|svg|png|webp|ico)$">
+  <FilesMatch "\.(css|js|woff2|svg|png|webp|jpe?g|gif|avif|ico)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 </IfModule>

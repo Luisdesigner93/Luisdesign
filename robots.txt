@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+# Formularios (solo aceptan envíos POST desde el sitio): no son páginas
+Disallow: /contacto/
+Disallow: /_interno/
 
 Sitemap: https://luisdesign.cl/sitemap.xml

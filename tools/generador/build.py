@@ -9,6 +9,7 @@ Uso (desde la raíz del proyecto):
 
 En el texto de cada página, {p} se reemplaza por la ruta a la raíz (''/'../'/'/') y {home} por el enlace al inicio.
 """
+import hashlib
 import json
 import posixpath
 import re
@@ -42,7 +43,6 @@ HEAD = '''<!doctype html>
   <link rel="icon" href="{p}favicon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="{p}apple-touch-icon.png">
   <link rel="preload" href="{p}fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{p}css/styles.css">
 {extra_css}{ab_script}  <script src="{p}js/intro.js"></script>
   <script src="{p}js/main.js" defer></script>
 </head>
@@ -325,13 +325,13 @@ def _urls_limpias(html):
     return _URL_REL.sub(lambda m: m.group(1) + _sin_html(m.group(2)), html)
 
 
-EN_PAGES = ('index.html', 'blog.html', 'noticias/', 'sobre-mi.html')
+EN_PAGES = ('index.html', 'inicio.html', 'blog.html', 'noticias/', 'sobre-mi.html')
 
 
 def _lang_switch(path, lang):
     """Selector ES / EN del encabezado. La versión en inglés existe para el inicio y las noticias; el resto enlaza al inicio en inglés."""
     es_path = path[3:] if path.startswith('en/') else path
-    en_path = 'en/' + es_path if es_path in ('index.html', 'blog.html', 'sobre-mi.html') or es_path.startswith('noticias/') else 'en/index.html'
+    en_path = 'en/' + es_path if es_path in ('index.html', 'inicio.html', 'blog.html', 'sobre-mi.html') or es_path.startswith('noticias/') else 'en/index.html'
     carpeta = posixpath.dirname(path) or '.'
     es_href = posixpath.relpath(es_path, carpeta)
     en_href = posixpath.relpath(en_path, carpeta)
@@ -420,7 +420,7 @@ def _migas(path, title, lang):
     base = 'en/' if en else ''
     ruta = path[3:] if en else path
     inicio = ('Home' if en else 'Inicio', base + 'index.html')
-    secciones = {'servicios.html': 'Servicios', 'blog.html': 'Blog', 'sobre-mi.html': 'About me' if en else 'Sobre mí',
+    secciones = {'blog.html': 'Blog', 'sobre-mi.html': 'About me' if en else 'Sobre mí',
                  'privacidad.html': 'Privacidad', 'proyectos/index.html': 'Proyectos'}
     nombre = title.split(' · ')[0]
     if ruta in secciones:
@@ -434,6 +434,42 @@ def _migas(path, title, lang):
     return {'@context': 'https://schema.org', '@type': 'BreadcrumbList',
             'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': n, 'item': SITE + u}
                                 for i, (n, u) in enumerate(items, 1)]}
+
+
+# ---- CSS unido y JS versionado: el nombre o la consulta cambian con el contenido, así el navegador los guarda un año (.htaccess) ----
+_HOJAS_UNIDAS = {}
+for _vieja in (ROOT / 'css').glob('u-*.css'):
+    _vieja.unlink()  # hojas unidas de compilaciones anteriores
+
+
+def _minificar_css(css):
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    css = re.sub(r'\s+', ' ', css)
+    css = re.sub(r'\s*([{};,>])\s*', r'\1', css)
+    return css.replace(';}', '}').strip()
+
+
+def _hoja_unida(hojas):
+    """Une las hojas en orden (misma cascada que con varios <link>) en css/u-<huella>.css."""
+    clave = tuple(hojas)
+    if clave not in _HOJAS_UNIDAS:
+        css = _minificar_css('\n'.join((SRC_ROOT / h).read_text(encoding='utf-8') for h in hojas))
+        nombre = f'css/u-{hashlib.sha1(css.encode()).hexdigest()[:10]}.css'
+        (ROOT / nombre).write_text(css, encoding='utf-8')
+        _HOJAS_UNIDAS[clave] = nombre
+    return _HOJAS_UNIDAS[clave]
+
+
+_JS_VERSION = {}
+
+
+def _versionar_js(html):
+    def poner(m):
+        ruta = m.group(2)
+        if ruta not in _JS_VERSION:
+            _JS_VERSION[ruta] = hashlib.sha1((SRC_ROOT / ruta).read_bytes()).hexdigest()[:10]
+        return f'{m.group(1)}{ruta}?v={_JS_VERSION[ruta]}"'
+    return re.sub(r'(src="(?:\.\./)*)(js/[\w-]+\.js)"', poner, html)
 
 
 def page(path, title, desc, body, current=None, contact=True, cta_title=None, cta_lead=None, ogtype='website',
@@ -454,7 +490,8 @@ def page(path, title, desc, body, current=None, contact=True, cta_title=None, ct
         'html_class': html_class, 'title': title, 'desc': desc, 'url': url, 'ogtype': ogtype, 'p': p, 'home': home,
         'robots': '  <meta name="robots" content="noindex">\n' if noindex else '',
         # Una hoja extra o varias (lista), en orden
-        'extra_css': ''.join(f'  <link rel="stylesheet" href="{p}{c}">\n' for c in ([extra_css] if isinstance(extra_css, str) else extra_css or [])),
+        # styles.css y las hojas propias de la página van en un solo archivo minificado (menos solicitudes que bloquean el renderizado)
+        'extra_css': f'  <link rel="stylesheet" href="{p}{_hoja_unida(["css/styles.css"] + ([extra_css] if isinstance(extra_css, str) else extra_css or []))}">\n',
         'contact_href': '#contacto' if contact else home + '#contacto',
         'gtm_id': GTM_ID,
         'ga_id': GA_ID,
@@ -462,12 +499,12 @@ def page(path, title, desc, body, current=None, contact=True, cta_title=None, ct
         'lang_switch': _lang_switch(path, lang),
         'sobre_href': p + ('en/sobre-mi.html' if lang == 'en' else 'sobre-mi.html'),
         'blog_href': p + ('en/blog.html' if lang == 'en' else 'blog.html'),
-        # Página de proyectos (solo en español; en inglés sigue la sección de la home)
-        'proyectos_href': home + '#proyectos' if lang == 'en' else p + 'proyectos/index.html',
+        # Página de proyectos (solo en español; en inglés, la sección del inicio en inglés)
+        'proyectos_href': p + 'en/inicio.html#proyectos' if lang == 'en' else p + 'proyectos/index.html',
         'email': EMAIL,
         'cur_noticias': ' aria-current="page"' if current == 'noticias' else '',
-        # Servicios solo existe en español: en las páginas en inglés no aparece en el menú
-        'nav_servicios': '' if lang == 'en' else f'        <a href="{p}servicios.html"' + (' aria-current="page"' if current == 'servicios' else '') + '>Servicios</a>\n',
+        # Servicios es la portada en ambos idiomas (index.html y en/index.html)
+        'nav_servicios': f'        <a href="{p}{"en/" if lang == "en" else ""}index.html"' + (' aria-current="page"' if current == 'servicios' else '') + f'>{"Services" if lang == "en" else "Servicios"}</a>\n',
         'cur_proyectos': ' aria-current="page"' if current == 'proyectos' else '',
         'cur_sobre': ' aria-current="page"' if current == 'sobre' else '',
         'cur_privacidad': ' aria-current="page"' if current == 'privacidad' else '',
@@ -490,7 +527,7 @@ def page(path, title, desc, body, current=None, contact=True, cta_title=None, ct
             chrome = [c.replace(es, en) for c in chrome]
         # En inglés, "Digital product" apunta a la versión en inglés
     html = chrome[0] + fill(body, values) + chrome[1] + chrome[2]
-    html = _urls_limpias(_webp(_card_titles(html)))
+    html = _versionar_js(_urls_limpias(_webp(_card_titles(html))))
     out = ROOT / path
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding='utf-8')

@@ -7,7 +7,7 @@ def _limpio(texto):
     return _re.sub(r'\s+', ' ', _re.sub(r'<[^>]+>', '', texto)).strip()
 
 
-_llms_proyectos = [pr for pr in PROJECTS if (ROOT / 'proyectos' / f"{pr['slug']}.html").exists()]
+_llms_proyectos = [pr for pr in PROJECTS if pr.get('en_portafolio', True) and (ROOT / 'proyectos' / f"{pr['slug']}.html").exists()]
 
 _llms = f"""# Luis Vicencio · Diseño de marcas y productos digitales
 
@@ -20,7 +20,7 @@ _llms = f"""# Luis Vicencio · Diseño de marcas y productos digitales
 
 ## Servicios
 
-""" + ''.join(f"- [{t}]({SITE}servicios): {_limpio(d)} Incluye: {', '.join(c)}.\n" for t, d, c in SERVICIOS) + """
+""" + ''.join(f"- [{t}]({SITE}#{_ancla_servicio(t)}): {_limpio(d)} Incluye: {', '.join(c)}.\n" for t, d, c in SERVICIOS) + """
 ## Proyectos
 
 """ + ''.join(f"- [{pr['title']}]({SITE}proyectos/{pr['slug']}): {pr['kind']}, {pr['year']}. {_limpio(pr['summary'])}\n" for pr in _llms_proyectos) + """
@@ -35,6 +35,8 @@ _llms = f"""# Luis Vicencio · Diseño de marcas y productos digitales
 
 ## Optional
 
+- [Services (English)]({SITE}en/)
+- [Home (English)]({SITE}en/inicio)
 - [About me (English)]({SITE}en/sobre-mi)
 - [Blog (English)]({SITE}en/blog)
 - [Política de privacidad]({SITE}privacidad)

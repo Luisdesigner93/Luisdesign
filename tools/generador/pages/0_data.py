@@ -377,7 +377,8 @@ def case_seo(pr, desc):
           'image': SITE + (og or 'img/og/general.jpg'), 'inLanguage': 'es'}
     if pr['client'] != 'Producto propio':
         ld['sourceOrganization'] = {'@type': 'Organization', 'name': pr['client']}
-    return dict(og_image=og, og_alt=pr['images'][0]['alt'] if pr['images'] else None, jsonld=[ld])
+    # Casos fuera del portafolio (en_portafolio=False, aún con imágenes pendientes): no se indexan hasta publicarlos
+    return dict(og_image=og, og_alt=pr['images'][0]['alt'] if pr['images'] else None, jsonld=[ld], noindex=not pr.get('en_portafolio', True))
 
 
 def case_page(pr, title, desc, summary, statement, sections, facts=None, cta_title=None, cta_lead=None, actions=''):

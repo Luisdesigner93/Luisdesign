@@ -52,7 +52,7 @@ _TITULOS = {
 
 
 # Enlaces internos entre servicios y blog: cada servicio (SERVICIOS en 0_data.py) lista sus artículos relacionados en
-# servicios.html (1g_servicios.py), y cada artículo en español enlaza de vuelta a sus servicios.
+# la portada de Servicios (1g_servicios.py), y cada artículo en español enlaza de vuelta a sus servicios.
 _POSTS_POR_SERVICIO = {
     'Estrategia de marca': ['cuando-trabajar-tu-marca', 'tres-roles-de-producto'],
     'Identidad de marca': ['cuando-trabajar-tu-marca'],
@@ -61,19 +61,28 @@ _POSTS_POR_SERVICIO = {
 }
 
 
+_TITULO_SEO = {('tres-roles-de-producto', 'es'): 'Diseñar va más allá: negocio, marcas y productos digitales'}
+
+
 def _ancla_servicio(titulo):
-    """Id del servicio en servicios.html: «Diseño de producto» → servicio-diseno-de-producto."""
+    """Id del servicio en la portada de Servicios: «Diseño de producto» → servicio-diseno-de-producto."""
     import unicodedata
     base = unicodedata.normalize('NFKD', titulo).encode('ascii', 'ignore').decode().lower()
     return 'servicio-' + re.sub(r'[^a-z0-9]+', '-', base).strip('-')
 
 
-def _servicios_relacionados(slug):
+def _servicios_relacionados(slug, en=False):
     servicios = [s for s, posts in _POSTS_POR_SERVICIO.items() if slug in posts]
     if not servicios:
         return ''
-    enlaces = ' · '.join(f'<a href="{{p}}servicios.html#{_ancla_servicio(s)}">{s}</a>' for s in servicios)
-    etiqueta = 'Servicios relacionados' if len(servicios) > 1 else 'Servicio relacionado'
+    if en:
+        nombres = dict((es[0], en_[0]) for es, en_ in zip(SERVICIOS, SERVICIOS_EN))
+        servicios = [nombres[s] for s in servicios]
+    enlaces = ' · '.join(f'<a href="{{p}}{"en/" if en else ""}index.html#{_ancla_servicio(s)}">{s}</a>' for s in servicios)
+    if en:
+        etiqueta = 'Related services' if len(servicios) > 1 else 'Related service'
+    else:
+        etiqueta = 'Servicios relacionados' if len(servicios) > 1 else 'Servicio relacionado'
     return f'<p class="noticia-servicios"><strong>{etiqueta}:</strong> {enlaces}</p>'
 
 
@@ -188,7 +197,7 @@ def _noticia(slug, titulo, bajada, cuerpo, etiqueta, idioma=_ES):
       <div class="container">
         <div class="narrow prose">
 {cuerpo}
-          {'' if en else _servicios_relacionados(slug)}
+          {_servicios_relacionados(slug, en)}
           {_otros_articulos(slug, idioma)}
           <p><a class="link-arrow" href="{noticias_href}">{idioma['volver']}</a></p>
         </div>
@@ -199,7 +208,9 @@ def _noticia(slug, titulo, bajada, cuerpo, etiqueta, idioma=_ES):
     cta = dict(cta_title='Let’s talk about <strong>your project</strong>.',
                cta_lead='Let’s schedule a meeting to talk about what is happening with your brand and where you want to take it. The budget comes after we talk.') if en else {}
     # Título para buscadores: con la firma solo si cabe en 70 caracteres; descripción propia si la bajada es muy larga
-    titulo_seo = f'{titulo} · Luis Vicencio' if len(titulo) + 16 <= 70 else titulo
+    # Google corta los títulos sobre ~60 caracteres: la firma solo se agrega si cabe; algunos artículos tienen un título corto propio
+    titulo_seo = _TITULO_SEO.get((slug, idioma['lang']), titulo)
+    titulo_seo = f'{titulo_seo} · Luis Vicencio' if len(titulo_seo) + 16 <= 62 else titulo_seo
     desc = _DESC_SEO.get((slug, idioma['lang']), bajada)
     # Imagen al compartir: la portada recortada a 1200×630 (img/og/noticias/<slug>.jpg); sin portada, la general del sitio
     og = dict(og_image=f'img/og/noticias/{slug}.jpg', og_alt=alt) if alt else {}

@@ -159,7 +159,7 @@ INICIO_HERO = f'''
         <h1 class="pl-display pl-hero-title" id="pl-hero-title"><span class="pl-line"><span class="pl-line-in">Diseñ<span class="pl-o">o</span> <span class="pl-br-m"></span>marcas </span></span><span class="pl-line"><span class="pl-line-in" data-dir="1">que <span class="pl-u">desean<span class="pl-base" aria-hidden="true"></span></span> </span></span><span class="pl-line"><span class="pl-line-in">moverse</span></span></h1>
         <p class="pl-lead">Soy Luis, diseñador de marcas y productos digitales. Te ayudo a llevar tu negocio hacia donde quieres y a conectar con las personas.</p>
         <div class="pl-hero-acciones">
-          <a class="btn btn-primary" href="{{p}}servicios.html">Ver servicios <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-arrow"/></svg></a>
+          <a class="btn btn-primary" href="{{p}}index.html">Ver servicios <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-arrow"/></svg></a>
           <a class="btn btn-secondary" href="{{sobre_href}}">Sobre mí</a>
         </div>
       </div>
@@ -238,7 +238,7 @@ INICIO_SISTEMAS = f'''
       <div class="pl-stage pl-stage-servicios">
         <ul class="lb-servicios-grid">{_inicio_servicios()}
         </ul>
-        <div class="pl-servicios-cta"><a class="btn btn-primary" href="{{p}}servicios.html#servicios">Ir a mis servicios <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-arrow"/></svg></a></div>
+        <div class="pl-servicios-cta"><a class="btn btn-primary" href="{{p}}index.html#servicios">Ir a mis servicios <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-arrow"/></svg></a></div>
       </div>
     </section>
 '''
@@ -493,20 +493,17 @@ INICIO_BLOG = f'''
     </section>
 '''
 
-page('index.html', 'Luis Vicencio · Diseño de marcas, productos digitales y estrategia',
+# La portada del sitio es Servicios (1g_servicios.py); este inicio vive en /inicio
+page('inicio.html', 'Luis Vicencio · Marcas, productos digitales y estrategia',
      'Diseño marcas que desean moverse: estrategia, identidad y experiencias. Branding, UX Research y productos digitales para pymes y startups en Chile.',
-     contact=False, canonical='', html_class='home motion v2 inicio', extra_css=['css/home-v2.css', 'css/inicio.css', 'css/portafolio-alt.css', 'css/portafolio-home.css', 'css/landing-b.css'],
+     contact=False, html_class='home motion v2 inicio', extra_css=['css/home-v2.css', 'css/inicio.css', 'css/portafolio-alt.css', 'css/portafolio-home.css', 'css/landing-b.css'],
+     alternates={'es-CL': 'inicio.html', 'en': 'en/inicio.html', 'x-default': 'inicio.html'},
      og_image='img/og/inicio.jpg', og_alt='Línea de productos Fuchi Chao: detergente, eliminador de olores y jabón anti olores',
+     # Los datos del negocio (ProfessionalService) y del sitio (WebSite) están solo en la portada (1g_servicios.py)
      jsonld=[person_ld(),
-             {'@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': SITE + '#servicio', 'name': 'Luis Vicencio · Diseño de marcas y productos digitales',
-              'url': SITE, 'description': 'Estrategia, identidad y experiencias para marcas, servicios y productos digitales: branding, UX Research, productos digitales y Product Owner.',
-              'image': SITE + 'img/og/inicio.jpg', 'telephone': TELEFONO, 'email': 'mailto:' + EMAIL, 'sameAs': PERFILES,
-              'founder': {'@id': PERSON_ID}, 'areaServed': {'@type': 'Country', 'name': 'Chile'},
-              'address': {'@type': 'PostalAddress', 'addressCountry': 'CL'}},
              faq_ld(_preguntas)],
      body=INICIO_HERO + INICIO_IDEAS + INICIO_SISTEMAS + INICIO_PORTAFOLIO
-     + INICIO_CONTACTO + INICIO_BLOG + HOME_PREGUNTAS,
-     alternates={'es-CL': '', 'en': 'en/', 'x-default': ''})
+     + INICIO_CONTACTO + INICIO_BLOG + HOME_PREGUNTAS)
 
 
 # ---------- Versión en inglés del inicio (en/index.html) ----------
@@ -669,10 +666,11 @@ def _en_home(html):
 
 _ES_RESP = {q: a for q, a in _preguntas}
 _EN_BODY = _en_home(INICIO_HERO.replace('>Ver servicios <', '>View services <').replace('>Sobre mí</a>', '>About me</a>') + INICIO_IDEAS.replace('Ver proyectos', 'View projects') + INICIO_SISTEMAS.replace(_inicio_servicios(), _inicio_servicios(en=True)).replace('Ir a mis servicios', 'Go to my services') + INICIO_PORTAFOLIO.replace('Conoce mi portafolio', 'Explore my portfolio').replace('Ir a proyectos', 'Go to projects')
-                    + INICIO_CONTACTO + INICIO_BLOG + HOME_PREGUNTAS)
-page('en/index.html', 'Luis Vicencio · Brand and digital product strategy',
+                    + INICIO_CONTACTO + INICIO_BLOG + HOME_PREGUNTAS).replace('{p}index.html', '{p}en/index.html')
+# El inicio en inglés quedó en en/inicio.html: la portada de en/ es Services (1g_servicios.py)
+page('en/inicio.html', 'Luis Vicencio · Brand and digital product strategy',
      'Brands that want to move: strategy, identity and experiences for your business. Branding, UX Research and digital products for SMEs and startups in Chile.',
-     contact=False, canonical='en/', html_class='home motion v2 inicio', extra_css=['css/home-v2.css', 'css/inicio.css', 'css/portafolio-alt.css', 'css/portafolio-home.css', 'css/landing-b.css'],
+     contact=False, html_class='home motion v2 inicio', extra_css=['css/home-v2.css', 'css/inicio.css', 'css/portafolio-alt.css', 'css/portafolio-home.css', 'css/landing-b.css'],
      og_image='img/og/inicio.jpg', og_alt='Fuchi Chao product line: detergent, odor eliminator and anti-odor soap',
      jsonld=[person_ld(), faq_ld([(en, resp) for _es, en, resp in _EN_PREGUNTAS])],
-     body=_EN_BODY, lang='en', alternates={'es-CL': '', 'en': 'en/', 'x-default': ''})
+     body=_EN_BODY, lang='en', alternates={'es-CL': 'inicio.html', 'en': 'en/inicio.html', 'x-default': 'inicio.html'})

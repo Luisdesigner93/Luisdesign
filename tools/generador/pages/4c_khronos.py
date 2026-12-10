@@ -64,6 +64,6 @@ _kh_body = f'''    <section class="lab-head" aria-labelledby="page-title">
 '''
 
 _kh_desc = 'Caso de estudio: rebranding de Cerveza Khronos, una cervecería artesanal de Chile. Concepto de marca, identidad visual y packaging.'
-page('proyectos/khronos.html', 'Cerveza Khronos: rebranding, concepto y packaging · Luis Vicencio',
+page('proyectos/khronos.html', 'Cerveza Khronos: rebranding y packaging · Luis Vicencio',
      _kh_desc, current='proyectos', ogtype='article', contact=False, html_class='motion inicio caso', extra_css=['css/inicio.css'],
      **case_seo(_kh, _kh_desc), body=_kh_body + case_nav(_kh))

@@ -74,6 +74,6 @@ _cx_body = f'''    <section class="lab-head" aria-labelledby="page-title">
 '''
 
 _cx_desc = 'Caso de estudio: rebranding de Citrex Chile, productos químicos industriales. Identidad, manual de marca y sistema de etiquetas para su línea.'
-page('proyectos/citrex.html', 'Citrex: rebranding y etiquetas para productos industriales · Luis Vicencio',
+page('proyectos/citrex.html', 'Citrex: rebranding y etiquetas industriales · Luis Vicencio',
      _cx_desc, current='proyectos', ogtype='article', contact=False, html_class='motion inicio caso', extra_css=['css/inicio.css'],
      **case_seo(_cx, _cx_desc), body=_cx_body + case_nav(_cx))
