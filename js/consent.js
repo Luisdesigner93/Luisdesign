@@ -5,9 +5,11 @@
 // Versiones del consentimiento: cada vez que se suma un servicio o una finalidad nueva, sube VERSION y anota qué cubre.
 //   v1 (cookie «aceptado»):    Google Tag Manager y Google Analytics.
 //   v2 (cookie «aceptado-v2»): v1 + Microsoft Clarity (noviembre de 2026).
+//   v3 (cookie «aceptado-v3»): v2 + medición de anuncios de Google Ads (ad_storage y ad_user_data, diciembre de 2026).
+//      Sin publicidad personalizada ni remarketing: ad_personalization queda siempre denegado.
 // Quien aceptó una versión anterior conserva solo lo que aceptó y vuelve a ver el aviso. Quien rechazó no vuelve a verlo.
 (function initConsent() {
-  const VERSION = 2;
+  const VERSION = 3;
   const banner = document.getElementById('cookie-banner');
   if (!banner) return;
   const gtmId = banner.dataset.gtm || '';
@@ -69,8 +71,16 @@
     document.head.appendChild(script);
   }
 
+  // Medición de anuncios (conversiones de Google Ads): desde la versión 3
+  function permitirAnuncios() {
+    if ((!gtmListo && !gaListo) || cargados.anuncios) return;
+    cargados.anuncios = true;
+    window.gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted' });
+  }
+
   // Carga solo los servicios que cubre la versión aceptada
   function cargarHasta(version) {
+    if (version >= 3) permitirAnuncios();  // antes de cargar Google, para que la primera visita ya cuente
     if (version >= 1) cargarGoogle();
     if (version >= 2) cargarClarity();
   }
@@ -88,8 +98,8 @@
       guardarElección(aceptado);
       banner.hidden = true;
       if (aceptado) cargarHasta(VERSION);
-      // Si rechaza después de haber aceptado una versión anterior, Google deja de guardar datos de analítica
-      else if (cargados.google) window.gtag('consent', 'update', { analytics_storage: 'denied' });
+      // Si rechaza después de haber aceptado una versión anterior, Google deja de guardar datos de analítica y de anuncios
+      else if (cargados.google) window.gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied' });
     });
   });
 })();
