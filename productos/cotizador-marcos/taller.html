@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Panel del taller · Cotizador de marcos</title>
+  <meta name="robots" content="noindex">
+  <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/cotizador.css?v=45fcfc0645">
+  <link rel="stylesheet" href="css/taller.css?v=728e6fd667">
+  <script src="js/catalogo.js?v=bab663d0bf" defer></script>
+  <script src="js/calculo.js?v=f131718f62" defer></script>
+  <script src="js/dibujo.js?v=1766556ffe" defer></script>
+  <script src="js/taller.js?v=2ae798dc88" defer></script>
+</head>
+<body class="taller">
+  <header class="barra">
+    <p class="marca"><strong>Panel del taller</strong><span id="estado" role="status">Los cambios se guardan solos en este navegador</span></p>
+    <a class="boton boton-lleno" href="./" target="cotizador">Ver cotizador</a>
+  </header>
+  <main class="panel">
+    <nav class="pestanas" id="pestanas" aria-label="Secciones"></nav>
+    <section id="contenido" aria-live="off"></section>
+    <aside class="prueba" aria-labelledby="titulo-prueba">
+      <h2 id="titulo-prueba">Precio de prueba</h2>
+      <p class="ayuda">Lámina de 50 × 70 cm con paspartú de 5 cm y la primera opción visible de cada lista.</p>
+      <strong id="prueba-total"></strong>
+      <dl id="prueba-detalle"></dl>
+    </aside>
+    <footer class="respaldo">
+      <h2>Respaldo</h2>
+      <p class="ayuda">En esta demostración los precios viven solo en este navegador. Descarga una copia para llevarlos a otro equipo.</p>
+      <div>
+        <button class="boton boton-linea" type="button" id="exportar">Descargar copia</button>
+        <label class="boton boton-linea" for="importar">Cargar copia</label>
+        <input class="oculto" type="file" id="importar" accept="application/json,.json">
+        <button class="boton boton-linea" type="button" id="restablecer">Volver a los precios de ejemplo</button>
+      </div>
+    </footer>
+  </main>
+  <dialog class="confirmar" id="confirmar" aria-labelledby="titulo-confirmar">
+    <h2 id="titulo-confirmar">¿Volver a los precios de ejemplo?</h2>
+    <p>Se borran los datos del negocio y todos los precios que cambiaste en este navegador.</p>
+    <form method="dialog"><button class="boton boton-linea" value="no">Conservar mis precios</button><button class="boton boton-lleno" value="si">Borrar y volver</button></form>
+  </dialog>
+</body>
+</html>

@@ -13,4 +13,10 @@ deployment:
     # Hojas CSS unidas de versiones anteriores (css/u-<huella>.css): se borran y se copian las actuales
     - /bin/rm -f ${DEPLOYPATH:?}css/u-*.css
     - /bin/cp -R css js img fonts en contacto noticias proyectos $DEPLOYPATH
+    # Cotizador de marcos: solo la parte pública. El panel (taller.*) no tiene clave y no se publica
+    - /bin/mkdir -p ${DEPLOYPATH:?}productos/cotizador-marcos/css ${DEPLOYPATH:?}productos/cotizador-marcos/js
+    - /bin/cp productos/cotizador-marcos/index.html ${DEPLOYPATH:?}productos/cotizador-marcos/
+    - /bin/cp productos/cotizador-marcos/css/cotizador.css ${DEPLOYPATH:?}productos/cotizador-marcos/css/
+    - /bin/cp productos/cotizador-marcos/js/catalogo.js productos/cotizador-marcos/js/calculo.js productos/cotizador-marcos/js/dibujo.js productos/cotizador-marcos/js/app.js ${DEPLOYPATH:?}productos/cotizador-marcos/js/
+    - /bin/cp -R productos/cotizador-marcos/fonts productos/cotizador-marcos/img ${DEPLOYPATH:?}productos/cotizador-marcos/
     - /bin/cp .htaccess index.html inicio.html 404.html privacidad.html sobre-mi.html blog.html googlecfaefa6ff69d546e.html robots.txt sitemap.xml llms.txt favicon.png favicon.svg apple-touch-icon.png $DEPLOYPATH

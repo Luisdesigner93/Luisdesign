@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cotizador de marcos y vidrios</title>
+  <meta name="description" content="Arma tu marco, míralo a escala y conoce el precio al instante.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/cotizador.css?v=45fcfc0645">
+  <script src="js/catalogo.js?v=bab663d0bf" defer></script>
+  <script src="js/calculo.js?v=f131718f62" defer></script>
+  <script src="js/dibujo.js?v=1766556ffe" defer></script>
+  <script src="js/app.js?v=8e4b9b3bae" defer></script>
+</head>
+<body class="cotizador">
+  <a class="saltar" href="#configurar">Ir a las opciones</a>
+
+  <header class="barra">
+    <p class="marca"><strong data-negocio="nombre"></strong><span data-negocio="bajada"></span></p>
+    <button class="boton boton-linea" type="button" id="abrir-cotizacion">Cotización <span class="cuenta" id="cuenta">0</span></button>
+  </header>
+
+  <main class="mesa">
+    <section class="muro" id="muro" aria-label="Vista previa">
+      <img class="fondo" id="fondo" src="img/sala-luz.webp" width="1536" height="1024" alt="">
+      <p class="cartela" id="cartela"></p>
+      <div class="lienzo" id="lienzo"></div>
+      <div class="luz luz-sombra" aria-hidden="true" hidden><img class="fondo" src="img/sala-luz.webp" width="1536" height="1024" alt=""></div>
+      <div class="luz luz-sol" aria-hidden="true" hidden><img class="fondo" src="img/sala-luz.webp" width="1536" height="1024" alt=""></div>
+      <div class="muro-controles">
+        <div class="zoom" role="group" aria-label="Acercamiento" id="zoom">
+          <button type="button" id="acercar" data-zoom="1" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button type="button" id="alejar" data-zoom="-1" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        </div>
+        <div class="selector-pared">
+          <div class="paredes" role="group" aria-label="Color de la pared" id="paredes" hidden></div>
+          <button class="abrir-paredes" type="button" id="abrir-paredes" aria-expanded="false" aria-controls="paredes" title="Color de la pared"><span></span><svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <form class="opciones" id="configurar" novalidate>
+      <nav class="avance" aria-label="Pasos"><ol id="avance"></ol><p id="avance-texto"></p></nav>
+      <p class="aviso" id="aviso" role="status"></p>
+
+      <section class="paso" data-paso="trabajo">
+        <h1>Arma tu pieza y conoce el precio al instante</h1>
+        <h2 tabindex="-1" id="t-trabajo">¿Qué vamos a armar?</h2>
+        <fieldset class="tipos" id="tipos" aria-labelledby="t-trabajo"></fieldset>
+      </section>
+
+      <section class="paso" data-paso="medidas" hidden>
+        <h2 tabindex="-1" id="t-medidas">¿Cuánto mide?</h2>
+        <p class="ayuda" id="ayuda-medidas"></p>
+        <fieldset aria-labelledby="t-medidas">
+          <div class="medidas">
+            <label>Ancho<span class="campo"><input id="w" type="text" inputmode="decimal" autocomplete="off" aria-describedby="error-medidas"><i>cm</i></span></label>
+            <button class="girar" type="button" id="girar" aria-label="Intercambiar ancho y alto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></button>
+            <label>Alto<span class="campo"><input id="h" type="text" inputmode="decimal" autocomplete="off" aria-describedby="error-medidas"><i>cm</i></span></label>
+          </div>
+          <p class="error" id="error-medidas" role="alert"></p>
+          <p class="ayuda frecuentes">O parte de una medida frecuente:</p>
+          <div class="chips" id="formatos" role="group" aria-label="Medidas frecuentes"></div>
+        </fieldset>
+        <div class="foto" id="bloque-foto">
+          <h3>¿Quieres verla con tu imagen?</h3>
+          <p class="ayuda">La foto se usa solo en esta pantalla. No se sube a ningún servidor.</p>
+          <label class="boton boton-linea" for="foto">Probar con mi foto</label>
+          <input class="oculto" type="file" id="foto" accept="image/jpeg,image/png,image/webp">
+          <button class="enlace" type="button" id="proporcion" hidden>Usar la proporción de la foto</button>
+          <button class="enlace" type="button" id="quitar-foto" hidden>Quitar foto</button>
+        </div>
+      </section>
+
+      <section class="paso" data-paso="moldura" hidden>
+        <h2 tabindex="-1" id="t-moldura">Elige la moldura</h2>
+        <p class="ayuda">Es el marco que se ve por fuera. Todas las muestras están a la misma escala.</p>
+        <fieldset class="muestras" id="molduras" aria-labelledby="t-moldura"></fieldset>
+      </section>
+
+      <section class="paso" data-paso="margen" hidden>
+        <h2 tabindex="-1" id="t-margen"></h2>
+        <p class="ayuda" id="ayuda-margen"></p>
+        <fieldset class="chips" id="margenes" aria-labelledby="t-margen"></fieldset>
+        <div id="bloque-paspartu">
+          <h3 id="t-paspartu">Color</h3>
+          <fieldset class="colores" id="paspartus" aria-labelledby="t-paspartu"></fieldset>
+        </div>
+      </section>
+
+      <section class="paso" data-paso="vidrio" hidden>
+        <h2 tabindex="-1" id="t-vidrio">¿Con qué la protegemos?</h2>
+        <fieldset class="lista" id="vidrios" aria-labelledby="t-vidrio"></fieldset>
+        <figure class="corte"><figcaption>Así queda por dentro</figcaption><div data-corte></div></figure>
+      </section>
+
+      <section class="paso" data-paso="espejo" hidden>
+        <h2 tabindex="-1" id="t-espejo">Elige el espejo</h2>
+        <fieldset class="lista" id="espejos" aria-labelledby="t-espejo"></fieldset>
+        <figure class="corte"><figcaption>Así queda por dentro</figcaption><div data-corte></div></figure>
+      </section>
+
+      <section class="paso" data-paso="plancha" hidden>
+        <h2 tabindex="-1" id="t-plancha">¿Qué vidrio necesitas?</h2>
+        <p class="ayuda">Más espesor significa más resistencia y más peso.</p>
+        <fieldset class="lista" id="planchas" aria-labelledby="t-plancha"></fieldset>
+      </section>
+
+      <section class="paso" data-paso="borde" hidden>
+        <h2 tabindex="-1" id="t-borde">¿Cómo terminamos el borde?</h2>
+        <fieldset class="lista" id="bordes" aria-labelledby="t-borde"></fieldset>
+        <h3>Perforaciones</h3>
+        <p class="ayuda">Para tornillos o bisagras. La posición exacta se confirma con el taller.</p>
+        <div class="contador" data-contador="perforaciones" data-min="0" data-max="8" role="group" aria-label="Perforaciones"></div>
+      </section>
+
+      <section class="paso" data-paso="resumen" hidden>
+        <h2 tabindex="-1" id="t-resumen">Revisa tu pieza</h2>
+        <dl class="elecciones" id="elecciones"></dl>
+        <h3>¿Cuántas iguales quieres?</h3>
+        <div class="cantidad">
+          <div class="contador" data-contador="cantidad" data-min="1" data-max="200" role="group" aria-label="Cantidad"></div>
+          <div class="meta" id="meta"></div>
+        </div>
+        <div id="bloque-extras">
+          <h3 id="t-extras">¿Agregamos algo más?</h3>
+          <fieldset class="lista" id="extras" aria-labelledby="t-extras"></fieldset>
+        </div>
+        <h3>Detalle del precio</h3>
+        <dl id="detalle"></dl>
+        <p class="ayuda" id="datos"></p>
+        <button class="enlace" type="button" id="reiniciar">Empezar de nuevo</button>
+      </section>
+
+      <p class="credito" id="credito">Demostración con precios de ejemplo. Diseñado por <a href="https://luisdesign.cl" target="_blank" rel="noopener">Luis Design</a>.</p>
+    </form>
+  </main>
+
+  <div class="cierre">
+    <button class="boton boton-linea atras" type="button" id="atras" aria-label="Volver al paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <p class="total"><span id="total-nota"></span><strong id="total" aria-hidden="true"></strong><span class="oculto" id="total-voz" aria-live="polite"></span></p>
+    <button class="boton boton-lleno" type="button" id="seguir"></button>
+  </div>
+
+  <dialog class="hoja" id="hoja" aria-labelledby="titulo-hoja">
+    <div class="hoja-cabeza">
+      <h2 id="titulo-hoja">Mi cotización</h2>
+      <button class="boton boton-linea" type="button" id="cerrar-hoja">Agregar otra pieza</button>
+    </div>
+    <p class="logro" id="logro" role="status" hidden></p>
+    <ul class="piezas" id="piezas"></ul>
+    <p class="vacia" id="vacia">Aún no agregas piezas. Arma una y agrégala en el último paso.</p>
+    <div id="hoja-cierre">
+      <dl class="sumas" id="sumas"></dl>
+      <div class="datos-cliente">
+        <label>Tu nombre<span class="campo"><input id="cliente" type="text" autocomplete="name" maxlength="80"></span></label>
+        <label>Comentario para el taller (opcional)<span class="campo"><textarea id="comentario" rows="2" maxlength="400"></textarea></span></label>
+      </div>
+      <div class="hoja-acciones">
+        <button class="boton boton-lleno" type="button" id="whatsapp">Enviar por WhatsApp</button>
+        <button class="boton boton-linea" type="button" id="pdf">Guardar como PDF</button>
+      </div>
+      <p class="ayuda" id="condiciones"></p>
+    </div>
+  </dialog>
+
+  <section class="impresion" id="impresion" aria-hidden="true"></section>
+  <p class="brindis" id="brindis" role="status"></p>
+</body>
+</html>
