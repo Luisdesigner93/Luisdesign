@@ -98,7 +98,6 @@ strong, dd, .monto { font-variant-numeric: tabular-nums; }
 .paso h3 { margin: 28px 0 0; font-size: 17px; line-height: 1.3; font-weight: 700; }
 .paso h3 + .ayuda { margin-top: 4px; }
 h1 + h2 { margin-top: 6px !important; }
-.credito { margin-top: auto; padding-top: 16px; }
 
 /* Avance: una línea por paso y solo el nombre del actual */
 .avance { position: sticky; top: 64px; z-index: 5; margin: 0 -32px; padding: 8px 32px 12px; background: var(--papel); }
@@ -208,8 +207,10 @@ figcaption { padding: 0; margin-bottom: 10px; font-size: 18px; line-height: 1.3;
 /* Sumas */
 dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--linea); }
 dl .corte-total { border-bottom: 0; font-size: 18px; font-weight: 750; }
-.credito { font-size: 13px; color: var(--tinta-media); }
-.credito a { color: inherit; }
+.credito { display: flex; align-items: center; gap: 20px; margin-top: auto; padding-top: 18px; border-top: 1px solid var(--linea); font-size: 14px; line-height: 1.45; color: var(--tinta-media); }
+.credito-logo { flex: none; width: 92px; height: 52px; overflow: hidden; border-radius: 4px; }
+.credito-logo img { display: block; width: 120px; height: auto; margin: -5px 0 0 -16px; }
+.credito p a { display: inline-block; padding: 4px 0; color: var(--tinta); font-weight: 650; text-underline-offset: 3px; }
 
 /* Barra de cierre */
 .cierre { position: fixed; z-index: 11; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: clamp(420px, 520px, 100%); min-height: var(--cierre); padding: 12px 32px calc(12px + env(safe-area-inset-bottom)); background: var(--papel); border-top: 1px solid var(--linea); }

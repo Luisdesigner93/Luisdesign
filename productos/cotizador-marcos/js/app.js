@@ -329,6 +329,7 @@
     const fin = i === pasos.length - 1, limite = !ultimo.ok && ultimo.motivo === 'limite', seguir = $('seguir');
     $('atras').hidden = i === 0;
     seguir.disabled = !ok && i > 0;
+    $('credito').hidden = !fin; // el pie de Luis Design cierra el recorrido
     seguir.innerHTML = fin ? (limite ? 'Consultar esta medida' : editando ? 'Guardar cambios' : 'Agregar a mi cotización') : `<span>Siguiente<span class="proximo">: ${pasos[i + 1][1].toLowerCase()}</span></span>`;
     if (paso === 'resumen') {
       const nombre = (lista, id) => buscar(cat[lista], id).nombre;
@@ -542,8 +543,16 @@
   let brindisId;
   function avisar(t) { const b = $('brindis'); b.textContent = t; b.classList.add('visible'); clearTimeout(brindisId); brindisId = setTimeout(() => b.classList.remove('visible'), 3200); }
 
+  // Sin el WhatsApp de un taller esto es una demostración: quien escribe contacta a Luis Design
+  const LUIS_DESIGN = '56958217041';
+  const numeroTaller = () => cat.negocio.whatsapp.replace(/\D/g, '');
   function abrirWhatsapp(texto) {
-    window.open(`https://wa.me/${cat.negocio.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+    const taller = numeroTaller();
+    if (!taller) {
+      const nombre = $('cliente').value.trim(), nota = $('comentario').value.trim();
+      texto = `Hola Luis${nombre ? `, soy ${nombre}` : ''}. Vi el cotizador de marcos y vidrios y me gustaría saber más.${nota ? `\n\n${nota}` : ''}`;
+    }
+    window.open(`https://wa.me/${taller || LUIS_DESIGN}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
   }
 
   function reiniciar() {
@@ -626,6 +635,9 @@
   function pintarNegocio() {
     document.querySelectorAll('[data-negocio]').forEach((n) => { n.textContent = cat.negocio[n.dataset.negocio]; });
     document.title = `${cat.negocio.nombre} · Cotizador de marcos y vidrios`;
+    $('whatsapp').textContent = numeroTaller() ? 'Enviar por WhatsApp' : 'Quiero saber más por WhatsApp';
+    $('credito-demo').hidden = $('precios-demo').hidden = !!numeroTaller(); // la invitación es para talleres, no para los clientes de uno
+    $('comentario-voz').textContent = numeroTaller() ? 'Comentario para el taller (opcional)' : 'Comentario (opcional)';
     const raiz = document.documentElement.style;
     raiz.setProperty('--acento', cat.negocio.acento);
     raiz.setProperty('--sobre-acento', Dibujo.textoSobre(cat.negocio.acento));
