@@ -1,10 +1,10 @@
 (function () {
   'use strict';
-  const { calcular, limiteHoja, limiteMoldura, medidas, desglosarIva, pesos, num, buscar, MIN, MAX } = Calculo;
+  const { calcular, limiteHoja, limiteMoldura, medidas, pesos, num, buscar, MIN, MAX } = Calculo;
   const { esc } = Dibujo;
   const $ = (id) => document.getElementById(id);
 
-  const CLAVE_CARRO = 'cotizador-marcos:cotizacion';
+  const Producto = Productos['cotizador-marcos'], { MATERIALES, resumen } = Producto;
   const SALA_LUZ = '#d8d0cb'; // tono medio de la foto de la sala: esta opción muestra la foto
   const PAREDES = [['Sala con luz natural', SALA_LUZ], ['Verde petróleo', '#34524a'], ['Gris', '#a9b1af'], ['Azul', '#4a6079'], ['Terracota', '#b5694c'], ['Grafito', '#35383c']];
   const TIPOS = [
@@ -17,13 +17,6 @@
     obra: [[21, 29.7, 'A4'], [30, 40], [40, 50], [50, 70], [70, 100]],
     espejo: [[40, 60], [50, 120], [60, 80], [70, 170]],
     vidrio: [[60, 40], [80, 80], [100, 60], [120, 70]],
-  };
-  // Materiales que usa cada tipo: [lista del catálogo, campo de la configuración]
-  const MATERIALES = {
-    obra: [['molduras', 'moldura'], ['vidrios', 'vidrio'], ['paspartus', 'paspartu']],
-    doble: [['molduras', 'moldura'], ['vidrios', 'vidrio']],
-    espejo: [['molduras', 'moldura'], ['espejos', 'espejo']],
-    vidrio: [['planchas', 'plancha'], ['bordes', 'borde']],
   };
   // Recorrido de cada trabajo: [paso, nombre corto]
   const FINAL = ['resumen', 'Resumen'], INICIO = [['trabajo', 'Trabajo'], ['medidas', 'Medidas']];
@@ -40,47 +33,19 @@
     vidrio: 'Mide la pieza terminada, de borde a borde.',
   };
 
-  let cat = conEnlace(Catalogo.cargar());
+  let cat = Producto.cat;
   let foto = null; // { src, mini, w, h }
   let zoom = 2, pared = PAREDES[0][1]; // zoom: 0 la sala completa, 1 intermedio, 2 la pieza de cerca
   let ultimo = null, actual = null; // actual: configuración provisional que se muestra y se cotiza
   let paso = 'trabajo', lejos = 0; // lejos: paso más avanzado que ya se visitó
   let entra = '';                  // parte que se acaba de agregar, para animarla una sola vez
   let vistaElegida = false;        // si la persona ya eligió una vista, no se la cambiamos
-  let quitada = null;              // última pieza quitada, para poder deshacer
-  let editando = null;             // id de la pieza de la cotización que se está cambiando
   const primero = (lista) => cat[lista].find((x) => x.activo).id;
   const cfg = {
     tipo: 'obra', w: 50, h: 70, moldura: primero('molduras'), margen: 5, paspartu: primero('paspartus'), vidrio: primero('vidrios'),
     espejo: primero('espejos'), plancha: primero('planchas'), borde: primero('bordes'), perforaciones: 0, extras: [], cantidad: 1,
   };
   const elegido = { ...cfg }; // lo que la persona pidió, aunque la medida obligue a otra cosa
-
-  // Enlace personalizado para presentar: ?taller=Marcos%20Norte&color=1f5c4d
-  function conEnlace(c) {
-    const q = new URLSearchParams(location.search), n = q.get('taller'), a = '#' + (q.get('color') || '').replace('#', '');
-    if (n) c.negocio.nombre = n.slice(0, 60);
-    if (Catalogo.esHex(a)) c.negocio.acento = a;
-    return c;
-  }
-
-  /* ---------- Cotización guardada en este navegador ---------- */
-  let carro = leerCarro();
-  function leerCarro() {
-    const nuevo = { numero: '', fecha: '', piezas: [] };
-    try {
-      const c = JSON.parse(localStorage.getItem(CLAVE_CARRO));
-      return c && Array.isArray(c.piezas) ? c : nuevo;
-    } catch { return nuevo; }
-  }
-  function guardarCarro() {
-    try { localStorage.setItem(CLAVE_CARRO, JSON.stringify(carro)); } catch { /* sin espacio: la cotización sigue en pantalla */ }
-  }
-  // Una pieza guardada puede apuntar a un material que el taller ya quitó
-  function vigente(p) {
-    const usa = MATERIALES[p.cfg.tipo];
-    return !!usa && usa.every(([lista, k]) => (buscar(cat[lista], p.cfg[k]) || {}).activo);
-  }
 
   /* ---------- Controles ---------- */
   const PALOMITA = '<svg class="palomita" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>';
@@ -327,10 +292,10 @@
     if (foco) { const n = $('avance').querySelector(`[data-ir="${foco}"]`); if (n) n.focus({ preventScroll: true }); }
 
     const fin = i === pasos.length - 1, limite = !ultimo.ok && ultimo.motivo === 'limite', seguir = $('seguir');
-    $('atras').hidden = i === 0;
+    $('atras').setAttribute('aria-label', i ? 'Volver al paso anterior' : 'Volver a elegir qué cotizar');
     seguir.disabled = !ok && i > 0;
     $('credito').hidden = !fin; // el pie de Luis Design cierra el recorrido
-    seguir.innerHTML = fin ? (limite ? 'Consultar esta medida' : editando ? 'Guardar cambios' : 'Agregar a mi cotización') : `<span>Siguiente<span class="proximo">: ${pasos[i + 1][1].toLowerCase()}</span></span>`;
+    seguir.innerHTML = fin ? (limite ? 'Consultar esta medida' : Cotizacion.enEdicion() ? 'Guardar cambios' : 'Agregar a mi cotización') : `<span>Siguiente<span class="proximo">: ${pasos[i + 1][1].toLowerCase()}</span></span>`;
     if (paso === 'resumen') {
       const nombre = (lista, id) => buscar(cat[lista], id).nombre;
       const valor = {
@@ -505,149 +470,37 @@
   });
   new ResizeObserver(pintarEscena).observe($('lienzo'));
 
-  /* ---------- Cotización ---------- */
-  function resumen(c) {
-    const n = (lista, id) => { const x = buscar(cat[lista], id); return x ? x.nombre : ''; };
-    const extras = c.extras.map((id) => buscar(cat.extras, id)).filter((x) => x && x.activo && x.tipos.includes(c.tipo)).map((x) => x.nombre);
-    const partes = {
-      obra: () => [`Moldura ${n('molduras', c.moldura)}`, c.margen ? `Paspartú ${n('paspartus', c.paspartu).toLowerCase()} de ${c.margen} cm` : 'Sin paspartú', n('vidrios', c.vidrio)],
-      doble: () => [`Moldura ${n('molduras', c.moldura)}`, c.margen ? `${c.margen} cm de aire` : 'Sin aire alrededor', `Dos hojas de ${n('vidrios', c.vidrio).toLowerCase()}`],
-      espejo: () => [`Moldura ${n('molduras', c.moldura)}`, n('espejos', c.espejo)],
-      vidrio: () => [n('planchas', c.plancha), n('bordes', c.borde), c.perforaciones ? `${c.perforaciones} ${c.perforaciones === 1 ? 'perforación' : 'perforaciones'}` : ''],
-    }[c.tipo]();
-    const titulo = { obra: 'Obra enmarcada', doble: 'Obra entre dos vidrios', espejo: 'Espejo con marco', vidrio: 'Vidrio a medida' }[c.tipo];
-    return { titulo: `${titulo}, ${num(c.w)} × ${num(c.h)} cm`, partes: [...partes, ...extras].filter(Boolean) };
-  }
-  // Los precios se recalculan siempre con el catálogo actual
-  function piezasConPrecio() {
-    return carro.piezas.filter(vigente).map((p) => ({ ...p, r: calcular(p.cfg, cat), ...resumen(p.cfg) })).filter((p) => p.r.ok);
-  }
-  const fecha = (d) => d.toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
-  function venceEl() { const d = new Date(carro.fecha); d.setDate(d.getDate() + cat.negocio.vigencia); return fecha(d); }
-
-  function pintarCarro() {
-    const ps = piezasConPrecio(), total = ps.reduce((s, p) => s + p.r.total, 0), iva = desglosarIva(total, cat.reglas.iva);
-    $('cuenta').textContent = ps.reduce((s, p) => s + p.r.cantidad, 0);
-    $('vacia').hidden = ps.length > 0;
-    $('hoja-cierre').hidden = !ps.length;
-    $('piezas').innerHTML = ps.map((p) => `<li>${Dibujo.miniatura(p.cfg, cat, p.mini)}<div><b>${esc(p.titulo)}</b><p>${esc(p.partes.join(' · '))}</p><p>${p.r.cantidad} × ${pesos(p.r.unitario)}${p.r.descuento ? `, con ${num(p.r.descuentoPct)} % de descuento` : ''}</p><button class="enlace" type="button" data-editar="${esc(p.id)}">Editar</button><button class="enlace" type="button" data-quitar="${esc(p.id)}">Quitar</button></div><strong>${pesos(p.r.total)}</strong></li>`).join('') + (quitada ? `<li class="quitada"><span>Quitaste “${esc(resumen(quitada.pieza.cfg).titulo)}”.</span><button class="enlace" type="button" data-deshacer="1">Deshacer</button></li>` : '');
-    $('sumas').innerHTML = `<div><dt>Neto</dt><dd>${pesos(iva.neto)}</dd></div><div><dt>IVA ${num(cat.reglas.iva)} %</dt><dd>${pesos(iva.iva)}</dd></div><div class="corte-total"><dt>Total</dt><dd>${pesos(total)}</dd></div>`;
-    $('condiciones').textContent = cat.negocio.condiciones;
-    return { ps, total, iva };
-  }
-
-  function numeroNuevo() {
-    const d = new Date(), dos = (n) => String(n).padStart(2, '0');
-    return `${String(d.getFullYear()).slice(2)}${dos(d.getMonth() + 1)}${dos(d.getDate())}-${Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, '0')}`;
-  }
+  /* ---------- Cotización (compartida con ventanas y shower doors) ---------- */
   let brindisId;
   function avisar(t) { const b = $('brindis'); b.textContent = t; b.classList.add('visible'); clearTimeout(brindisId); brindisId = setTimeout(() => b.classList.remove('visible'), 3200); }
 
-  // Sin el WhatsApp de un taller esto es una demostración: quien escribe contacta a Luis Design
-  const LUIS_DESIGN = '56958217041';
-  const numeroTaller = () => cat.negocio.whatsapp.replace(/\D/g, '');
-  function abrirWhatsapp(texto) {
-    const taller = numeroTaller();
-    if (!taller) {
-      const nombre = $('cliente').value.trim(), nota = $('comentario').value.trim();
-      texto = `Hola Luis${nombre ? `, soy ${nombre}` : ''}. Vi el cotizador de marcos y vidrios y me gustaría saber más.${nota ? `\n\n${nota}` : ''}`;
-    }
-    window.open(`https://wa.me/${taller || LUIS_DESIGN}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
-  }
-
   function reiniciar() {
-    editando = null; lejos = 0; foto = null; $('foto').value = ''; vistaElegida = false;
+    Cotizacion.soltar(); lejos = 0; foto = null; $('foto').value = ''; vistaElegida = false;
     Object.assign(cfg, { cantidad: 1, perforaciones: 0, extras: [] });
     irA('trabajo');
   }
-  $('atras').addEventListener('click', () => irA(PASOS[cfg.tipo][indice() - 1][0]));
+  $('atras').addEventListener('click', () => (indice() ? irA(PASOS[cfg.tipo][indice() - 1][0]) : Cotizacion.irAPortada()));
   $('seguir').addEventListener('click', () => {
     const pasos = PASOS[cfg.tipo], i = indice();
     if (i < pasos.length - 1) return irA(pasos[i + 1][0]);
     if (!ultimo.ok) {
       const s = resumen(cfg);
-      return abrirWhatsapp(`Hola, quiero consultar por una medida especial.\n${s.titulo}\n${s.partes.join(' · ')}\nCantidad: ${cfg.cantidad}`);
+      return Cotizacion.escribir(`Hola, quiero consultar por una medida especial.\n${s.titulo}\n${s.partes.join(' · ')}\nCantidad: ${cfg.cantidad}`);
     }
-    if (!carro.piezas.length) { carro.numero = numeroNuevo(); carro.fecha = new Date().toISOString(); }
     const usaFoto = foto && (cfg.tipo === 'obra' || cfg.tipo === 'doble');
-    const pieza = { id: editando || Date.now().toString(36) + Math.random().toString(36).slice(2, 5), cfg: Catalogo.copiar(cfg), mini: usaFoto ? foto.mini : null };
-    const k = carro.piezas.findIndex((p) => p.id === editando);
-    if (k >= 0) carro.piezas[k] = pieza; else carro.piezas.push(pieza);
-    editando = null;
-    quitada = null; guardarCarro(); pintarCarro();
+    const mensaje = Cotizacion.agregar({ cfg: Catalogo.copiar(cfg), mini: usaFoto ? foto.mini : null });
     // La próxima pieza parte de nuevo, con los mismos materiales y sin repetir cantidad ni foto
-    const mensaje = k >= 0 ? 'Cambios guardados.' : 'Tu pieza quedó lista.';
-    reiniciar();
-    $('logro').textContent = mensaje; $('logro').hidden = false;
-    $('hoja').showModal();
+    reiniciar(); Cotizacion.abrir(mensaje);
   });
-  $('abrir-cotizacion').addEventListener('click', () => { $('logro').hidden = true; pintarCarro(); $('hoja').showModal(); });
-  $('cerrar-hoja').addEventListener('click', () => $('hoja').close());
-  $('hoja').addEventListener('click', (e) => { if (e.target === $('hoja')) $('hoja').close(); });
-  $('piezas').addEventListener('click', (e) => {
-    const { editar, quitar, deshacer } = e.target.dataset;
-    if (deshacer && quitada) {
-      carro.piezas.splice(quitada.lugar, 0, quitada.pieza); quitada = null;
-      guardarCarro(); pintarCarro(); $('cerrar-hoja').focus();
-      return;
-    }
-    if (!editar && !quitar) return;
-    const p = carro.piezas.find((x) => x.id === (editar || quitar));
-    if (quitar) {
-      quitada = { pieza: p, lugar: carro.piezas.indexOf(p) }; $('logro').hidden = true;
-      carro.piezas = carro.piezas.filter((x) => x !== p);
-      if (editando === quitar) { editando = null; pintarPasos(); }
-      guardarCarro(); pintarCarro(); $('piezas').querySelector('[data-deshacer]').focus();
-      return;
-    }
+  function cargarPieza(p) {
     Object.assign(cfg, Catalogo.copiar(p.cfg)); Object.assign(elegido, p.cfg);
     foto = p.mini ? (foto && foto.mini === p.mini ? foto : { src: p.mini, mini: p.mini, w: p.cfg.w, h: p.cfg.h }) : null;
-    editando = editar; lejos = PASOS[cfg.tipo].length - 1;
-    $('hoja').close(); escribirMedidas(); irA('resumen'); actualizar();
-  });
-
-  $('whatsapp').addEventListener('click', () => {
-    const { ps, total } = pintarCarro(), nombre = $('cliente').value.trim(), nota = $('comentario').value.trim();
-    const t = [`Hola${nombre ? `, soy ${nombre}` : ''}. Quiero hacer este pedido.`, `*Cotización ${carro.numero}*`, ''];
-    ps.forEach((p, i) => t.push(`${i + 1}. *${p.titulo}*`, p.partes.join(' · '), `Medida final: ${num(p.r.medidas.exterior.w)} × ${num(p.r.medidas.exterior.h)} cm`, `${p.r.cantidad} × ${pesos(p.r.unitario)} = ${pesos(p.r.total)}`, ''));
-    t.push(`*Total: ${pesos(total)}* (IVA incluido)`);
-    if (nota) t.push('', `Comentario: ${nota}`);
-    abrirWhatsapp(t.join('\n'));
-  });
-
-  function prepararImpresion() {
-    const { ps, total, iva } = pintarCarro(), n = cat.negocio, cliente = $('cliente').value.trim(), nota = $('comentario').value.trim();
-    if (!ps.length) { $('impresion').innerHTML = ''; return; }
-    $('impresion').innerHTML = `<header><div><b>${esc(n.nombre)}</b><p>${[n.direccion, n.correo, n.whatsapp].filter(Boolean).map(esc).join(' · ') || esc(n.bajada)}</p></div><div><b>Cotización ${esc(carro.numero)}</b><p>${fecha(new Date(carro.fecha))}<br>Válida hasta el ${venceEl()}</p></div></header>
-      ${cliente ? `<p>Cliente: ${esc(cliente)}</p>` : ''}
-      <table><thead><tr><th colspan="2">Pieza</th><th>Cantidad</th><th>Unitario</th><th>Total</th></tr></thead><tbody>${ps.map((p) => `<tr><td>${Dibujo.miniatura(p.cfg, cat, p.mini)}</td><td><b>${esc(p.titulo)}</b><br>${esc(p.partes.join(' · '))}<br>Medida final ${num(p.r.medidas.exterior.w)} × ${num(p.r.medidas.exterior.h)} cm</td><td>${p.r.cantidad}</td><td>${pesos(p.r.unitario)}</td><td>${pesos(p.r.total)}${p.r.descuento ? `<br><small>−${num(p.r.descuentoPct)} % aplicado</small>` : ''}</td></tr>`).join('')}</tbody></table>
-      <dl><div><dt>Neto</dt><dd>${pesos(iva.neto)}</dd></div><div><dt>IVA ${num(cat.reglas.iva)} %</dt><dd>${pesos(iva.iva)}</dd></div><div><dt>Total</dt><dd>${pesos(total)}</dd></div></dl>
-      ${nota ? `<p>Comentario: ${esc(nota)}</p>` : ''}<p>Plazo estimado: ${esc(n.plazo)}.</p><p>${esc(n.condiciones)}</p>`;
+    lejos = PASOS[cfg.tipo].length - 1;
+    escribirMedidas(); irA('resumen');
   }
-  window.addEventListener('beforeprint', prepararImpresion);
-  $('pdf').addEventListener('click', () => {
-    prepararImpresion();
-    const titulo = document.title; document.title = `Cotización ${carro.numero} ${cat.negocio.nombre}`;
-    window.print(); document.title = titulo;
-  });
-
-  /* ---------- Marca del taller ---------- */
-  function pintarNegocio() {
-    document.querySelectorAll('[data-negocio]').forEach((n) => { n.textContent = cat.negocio[n.dataset.negocio]; });
-    document.title = `${cat.negocio.nombre} · Cotizador de marcos y vidrios`;
-    $('whatsapp').textContent = numeroTaller() ? 'Enviar por WhatsApp' : 'Quiero saber más por WhatsApp';
-    $('credito-demo').hidden = $('precios-demo').hidden = !!numeroTaller(); // la invitación es para talleres, no para los clientes de uno
-    $('comentario-voz').textContent = numeroTaller() ? 'Comentario para el taller (opcional)' : 'Comentario (opcional)';
-    const raiz = document.documentElement.style;
-    raiz.setProperty('--acento', cat.negocio.acento);
-    raiz.setProperty('--sobre-acento', Dibujo.textoSobre(cat.negocio.acento));
-  }
-  // Los cambios hechos en el panel del taller (otra pestaña) se ven al momento
-  window.addEventListener('storage', (e) => {
-    if (e.key === Catalogo.CLAVE || e.key === null) { cat = conEnlace(Catalogo.cargar()); pintarNegocio(); actualizar(); pintarCarro(); }
-    if (e.key === CLAVE_CARRO) { carro = leerCarro(); pintarCarro(); }
-  });
 
   history.replaceState({ paso }, '');
-  pintarNegocio(); pintarPared(); fijarZoom(zoom); escribirMedidas(); actualizar(); pintarCarro();
+  pintarPared(); fijarZoom(zoom); escribirMedidas(); actualizar();
+  // Los cambios hechos en el panel (otra pestaña) se ven al momento
+  Cotizacion.iniciar({ editar: cargarPieza, cambio: () => pintarPasos(), catalogo: () => { cat = Producto.cat; actualizar(); } });
 })();

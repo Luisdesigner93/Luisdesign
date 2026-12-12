@@ -33,9 +33,9 @@ La pieza se arma en vivo: cada parte aparece al llegar a su paso y, al final, se
 - **Rápido, por enlace:** agrega `?taller=Nombre%20del%20Taller&color=8a1f2b` para mostrar el nombre y el color del cliente.
 - **Completo, desde el panel:** nombre, WhatsApp, color, condiciones, molduras y precios. Si el cotizador está abierto en otra pestaña, cambia al momento. "Descargar copia" guarda los precios de ese cliente en un archivo.
 
-**Botón de WhatsApp:** sin un número configurado, escribe a Luis Design (`LUIS_DESIGN` en `js/app.js`) con un mensaje que pide saber más del cotizador. Con el número del taller, envía el pedido completo al taller y el pie deja solo el crédito de Luis Design, sin la invitación a cotizar.
+**Botón de WhatsApp:** sin un número configurado, escribe a Luis Design (`LUIS_DESIGN` en `../comun/js/cotizacion.js`) con un mensaje que pide saber más del cotizador. Con el número del taller, envía el pedido completo al taller y el pie deja solo el crédito de Luis Design, sin la invitación a cotizar.
 
-**Todos los precios incluidos son de ejemplo.** Cámbialos por los del taller antes de usarlo con público. Los del arranque están en `js/catalogo.js`.
+**Todos los precios incluidos son de ejemplo.** Cámbialos por los del taller antes de usarlo con público. Los del arranque están en `js/catalogo.js`; los datos del negocio, en `../comun/js/negocio.js`. La portada y la cotización son comunes con ventanas y shower doors: ver [productos/README.md](../README.md).
 
 ## La foto de la sala
 

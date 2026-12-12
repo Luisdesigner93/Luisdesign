@@ -3,19 +3,10 @@
 (function (raiz) {
   'use strict';
 
+  const Negocio = typeof module === 'object' && module.exports ? require('../../comun/js/negocio.js') : raiz.Negocio;
   const CATALOGO_BASE = {
     version: 1,
-    negocio: {
-      nombre: 'Tu taller de marcos',
-      bajada: 'Enmarcaciones, espejos y vidrios a medida',
-      whatsapp: '',
-      correo: '',
-      direccion: '',
-      acento: '#1f5c4d',
-      vigencia: 15,
-      plazo: '5 a 7 días hábiles',
-      condiciones: 'Valores referenciales. El taller confirma el precio final al recibir la obra y revisar las medidas. Se inicia el trabajo con un abono del 50 %.',
-    },
+    negocio: { ...Negocio, plazo: '5 a 7 días hábiles' }, // nombre, WhatsApp y marca vienen de comun/js/negocio.js
     reglas: {
       iva: 19,              // % incluido en los precios; solo se usa para desglosar
       merma: 10,            // % extra de moldura por cortes en inglete
