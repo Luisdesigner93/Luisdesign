@@ -1,4 +1,5 @@
 import re
+from urllib.parse import quote as _q
 
 # Noticias: cada tema del inicio (y de la antigua landing de producto digital) es una página propia en noticias/
 # (español) y en en/noticias/ (inglés). Los textos en español vienen de las secciones que se retiraron de la landing
@@ -84,6 +85,25 @@ def _servicios_relacionados(slug, en=False):
     else:
         etiqueta = 'Servicios relacionados' if len(servicios) > 1 else 'Servicio relacionado'
     return f'<p class="noticia-servicios"><strong>{etiqueta}:</strong> {enlaces}</p>'
+
+
+def _compartir(path, titulo, en):
+    """Botones para compartir el artículo (cabecera). Enlaces simples a cada red: no cargan scripts de terceros ni cookies."""
+    url = SITE + path[:-len('.html')]  # dirección limpia, la misma del canonical
+    u, t = _q(url, safe=''), _q(titulo, safe='')
+    nueva = ' (opens in a new tab)' if en else ' (se abre en una pestaña nueva)'
+    redes = [('LinkedIn', 'i-linkedin', f'https://www.linkedin.com/sharing/share-offsite/?url={u}'),
+             ('WhatsApp', 'i-whatsapp', f'https://wa.me/?text={t}%20{u}'),
+             ('Facebook', 'i-facebook', f'https://www.facebook.com/sharer/sharer.php?u={u}'),
+             ('X', 'i-x', f'https://x.com/intent/post?url={u}&amp;text={t}')]
+    en_red = 'Share on' if en else 'Compartir en'
+    items = ''.join(f'<li><a href="{href}" target="_blank" rel="noopener noreferrer" data-compartir-red="{red.lower()}" aria-label="{en_red} {red}{nueva}" title="{red}">'
+                    f'<svg class="icon" aria-hidden="true"><use href="{{p}}img/icons.svg#{icono}"/></svg></a></li>' for red, icono, href in redes)
+    copiar = 'Copy link' if en else 'Copiar enlace'
+    items += (f'<li><button type="button" data-copiar="{url}" data-copiado="{"Link copied" if en else "Enlace copiado"}" aria-label="{copiar}" title="{copiar}">'
+              '<svg class="icon" aria-hidden="true"><use href="{p}img/icons.svg#i-link"/></svg></button></li>')
+    return (f'<div class="noticia-compartir" data-compartir><span>{"Share" if en else "Compartir"}</span><ul>{items}</ul>'
+            '<span class="sr-only" role="status" data-copiar-aviso></span></div>')
 
 
 def _otros_articulos(slug, idioma):
@@ -186,6 +206,7 @@ def _noticia(slug, titulo, bajada, cuerpo, etiqueta, idioma=_ES):
                 <div><dt>{idioma['categoria']}</dt><dd>{etiqueta}</dd></div>
                 <div><dt>{idioma['fecha']}</dt><dd><time datetime="{_FECHAS[slug][0]}">{_fecha_legible(_FECHAS[slug][0], idioma['lang'])}</time></dd></div>
               </dl>
+              {_compartir(path, titulo, en)}
             </div>
             <a class="pl-scroll noticia-bajar" href="#{bajar_a}" aria-label="{bajar_txt}"><span class="noticia-ovalo" aria-hidden="true"></span></a>
           </div>{figura}

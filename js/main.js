@@ -6,8 +6,25 @@ function medirConversion(evento, datos = {}) {
   if (typeof window.gtag === 'function') window.gtag('event', evento, datos);
 }
 
-// Clics en WhatsApp, correo y teléfono, en cualquier parte del sitio
+// Copiar el enlace de un artículo (botón de compartir)
+document.querySelectorAll('[data-copiar]').forEach((boton) => boton.addEventListener('click', async () => {
+  const aviso = boton.closest('[data-compartir]')?.querySelector('[data-copiar-aviso]');
+  try {
+    await navigator.clipboard.writeText(boton.dataset.copiar);
+  } catch {
+    window.prompt('', boton.dataset.copiar);  // sin portapapeles (p. ej. http): se muestra para copiar a mano
+    return;
+  }
+  boton.classList.add('is-copiado');
+  if (aviso) aviso.textContent = boton.dataset.copiado;
+  medirConversion('share', { method: 'copiar_enlace', content_type: 'articulo', item_id: location.pathname });
+  setTimeout(() => { boton.classList.remove('is-copiado'); if (aviso) aviso.textContent = ''; }, 2000);
+}));
+
+// Clics en WhatsApp, correo y teléfono, en cualquier parte del sitio (compartir un artículo no cuenta como contacto)
 document.addEventListener('click', (e) => {
+  const red = e.target.closest('[data-compartir-red]');
+  if (red) { medirConversion('share', { method: red.dataset.compartirRed, content_type: 'articulo', item_id: location.pathname }); return; }
   const enlace = e.target.closest('a[href^="https://wa.me/"], a[href^="mailto:"], a[href^="tel:"]');
   if (!enlace) return;
   const href = enlace.getAttribute('href');

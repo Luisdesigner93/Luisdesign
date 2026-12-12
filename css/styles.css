@@ -1020,6 +1020,15 @@ html.has-drawer { overflow: hidden; }
 .noticia-meta div { display: flex; gap: var(--space-2); }
 .noticia-meta dt { color: var(--ink-muted); }
 .noticia-meta dd { margin: 0; font-weight: 600; }
+/* Compartir el artículo (cabecera): enlaces a cada red y botón para copiar el enlace */
+.noticia-compartir { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-5); font-size: 14px; }
+.noticia-compartir > span:first-child { color: var(--ink-muted); }
+.noticia-compartir ul { display: flex; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.noticia-compartir :is(a, button) { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer; transition: background .2s var(--ease), border-color .2s var(--ease); }
+.noticia-compartir :is(a, button):hover { background: var(--lima); border-color: var(--lima); }
+.noticia-compartir :is(a, button):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.noticia-compartir .icon { width: 18px; height: 18px; }
+.noticia-compartir button.is-copiado { background: var(--lima); border-color: var(--lima); }
 /* Imagen de portada de una noticia, a ancho completo debajo de la cabecera */
 .noticia-portada { margin: var(--space-8) 0 0; }
 .noticia-portada img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-image); }
