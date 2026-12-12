@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cotizador de shower doors</title>
+  <meta name="description" content="Arma tu shower door, mírala a escala y conoce el precio al instante.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preload" href="../cotizador-marcos/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../cotizador-marcos/css/cotizador.css?v=773d04fb42">
+  <link rel="stylesheet" href="../comun/css/aberturas.css?v=63feda1bc0">
+  <link rel="stylesheet" href="../comun/css/cotizacion.css?v=14765b3281">
+  <script src="../comun/js/base.js?v=cb77e0eb3f" defer></script>
+  <script src="../comun/js/negocio.js?v=376bd3b370" defer></script>
+  <script src="../cotizador-marcos/js/catalogo.js?v=e6413c8715" defer></script>
+  <script src="../cotizador-marcos/js/calculo.js?v=f131718f62" defer></script>
+  <script src="../cotizador-marcos/js/dibujo.js?v=1766556ffe" defer></script>
+  <script src="../cotizador-marcos/js/producto.js?v=001695e56d" defer></script>
+  <script src="../cotizador-ventanas/js/producto.js?v=3e42169743" defer></script>
+  <script src="../cotizador-ventanas/js/dibujo.js?v=53731fbaad" defer></script>
+  <script src="../cotizador-shower/js/producto.js?v=8954cf2b2e" defer></script>
+  <script src="../cotizador-shower/js/dibujo.js?v=39994a2c50" defer></script>
+  <script src="../comun/js/cotizacion.js?v=18882e270a" defer></script>
+  <script src="../comun/js/app.js?v=01adc21a11" defer></script>
+</head>
+<body class="cotizador" data-producto="cotizador-shower">
+  <a class="saltar" href="#configurar">Ir a las opciones</a>
+
+  <header class="barra">
+    <a class="marca" data-portada href="../cotizador/"><strong data-negocio="nombre"></strong><span data-negocio="bajada"></span></a>
+    <button class="boton boton-linea" type="button" id="abrir-cotizacion">Cotización <span class="cuenta" id="cuenta">0</span></button>
+  </header>
+
+  <main class="mesa">
+    <section class="muro" id="muro" aria-label="Vista previa">
+      <p class="cartela" id="cartela"></p>
+      <div class="lienzo" id="lienzo"></div>
+      <div class="muro-controles">
+        <div class="zoom" role="group" aria-label="Acercamiento" id="zoom">
+          <button type="button" id="acercar" data-zoom="1" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button type="button" id="alejar" data-zoom="-1" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        </div>
+        <div class="muro-derecha">
+        <button class="abrir" type="button" id="abrir"></button>
+        <div class="selector-pared">
+          <div class="paredes" role="group" aria-label="Color del muro" id="paredes" hidden></div>
+          <button class="abrir-paredes" type="button" id="abrir-paredes" aria-expanded="false" aria-controls="paredes" title="Color del muro"><span></span><svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5"/></svg></button>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <form class="opciones" id="configurar" novalidate>
+      <nav class="avance" aria-label="Pasos"><ol id="avance"></ol><p id="avance-texto"></p></nav>
+      <p class="aviso" id="aviso" role="status"></p>
+
+      <section class="paso" data-paso="tipo">
+        <h1 id="frase"></h1>
+        <h2 tabindex="-1" id="t-tipo"></h2>
+        <fieldset class="tipos" id="tipos" aria-labelledby="t-tipo"></fieldset>
+        <p class="cruce">¿Buscabas otra cosa? <a data-portada href="../cotizador/">Ver todos los productos</a></p>
+      </section>
+
+      <section class="paso" data-paso="medidas" hidden>
+        <h2 tabindex="-1" id="t-medidas">¿Cuánto mide?</h2>
+        <p class="ayuda" id="ayuda-medidas"></p>
+        <fieldset aria-labelledby="t-medidas">
+          <div class="medidas" id="medidas"></div>
+          <p class="error" id="error-medidas" role="alert"></p>
+          <p class="ayuda frecuentes">O parte de una medida frecuente:</p>
+          <div class="chips" id="formatos" role="group" aria-label="Medidas frecuentes"></div>
+        </fieldset>
+      </section>
+
+      <div id="pasos-producto"></div>
+
+      <section class="paso" data-paso="resumen" hidden>
+        <h2 tabindex="-1" id="t-resumen">Revisa tu pedido</h2>
+        <dl class="elecciones" id="elecciones"></dl>
+        <h3>¿Cuántas iguales quieres?</h3>
+        <div class="cantidad">
+          <div class="contador" role="group" aria-label="Cantidad"><button type="button" id="menos" aria-label="Quitar uno">−</button><output id="cantidad" aria-live="polite"></output><button type="button" id="mas" aria-label="Agregar uno">+</button></div>
+          <div class="meta" id="meta"></div>
+        </div>
+        <div id="bloque-extras">
+          <h3 id="t-extras">¿Agregamos algo más?</h3>
+          <fieldset class="lista" id="extras" aria-labelledby="t-extras"></fieldset>
+        </div>
+        <h3>Detalle del precio</h3>
+        <dl id="detalle"></dl>
+        <p class="ayuda" id="datos"></p>
+        <button class="enlace" type="button" id="reiniciar">Empezar de nuevo</button>
+      </section>
+
+      <footer class="credito" id="credito" hidden>
+        <a class="credito-logo" href="https://luisdesign.cl" target="_blank" rel="noopener"><img src="../cotizador-marcos/img/logo-luis-design.webp" width="500" height="265" alt="Luis Design"></a>
+        <div>
+          <p>Un producto de Luis Design.<span id="precios-demo"> Precios de ejemplo.</span></p>
+          <p id="credito-demo">¿Quieres uno así, o algo similar, para tu negocio? <a id="credito-enlace" href="https://wa.me/56958217041" target="_blank" rel="noopener">Cotízalo por WhatsApp</a></p>
+        </div>
+      </footer>
+    </form>
+  </main>
+
+  <div class="cierre">
+    <button class="boton boton-linea atras" type="button" id="atras" aria-label="Volver al paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <p class="total"><span id="total-nota"></span><strong id="total" aria-hidden="true"></strong><span class="oculto" id="total-voz" aria-live="polite"></span></p>
+    <button class="boton boton-lleno" type="button" id="seguir"></button>
+  </div>
+</body>
+</html>

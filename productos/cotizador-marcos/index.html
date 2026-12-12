@@ -8,17 +8,26 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#ffffff">
   <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/cotizador.css?v=45fcfc0645">
-  <script src="js/catalogo.js?v=bab663d0bf" defer></script>
-  <script src="js/calculo.js?v=f131718f62" defer></script>
-  <script src="js/dibujo.js?v=1766556ffe" defer></script>
-  <script src="js/app.js?v=8e4b9b3bae" defer></script>
+  <link rel="stylesheet" href="css/cotizador.css?v=773d04fb42">
+  <link rel="stylesheet" href="../comun/css/cotizacion.css?v=14765b3281">
+  <script src="../comun/js/base.js?v=cb77e0eb3f" defer></script>
+  <script src="../comun/js/negocio.js?v=376bd3b370" defer></script>
+  <script src="../cotizador-marcos/js/catalogo.js?v=e6413c8715" defer></script>
+  <script src="../cotizador-marcos/js/calculo.js?v=f131718f62" defer></script>
+  <script src="../cotizador-marcos/js/dibujo.js?v=1766556ffe" defer></script>
+  <script src="../cotizador-marcos/js/producto.js?v=001695e56d" defer></script>
+  <script src="../cotizador-ventanas/js/producto.js?v=3e42169743" defer></script>
+  <script src="../cotizador-ventanas/js/dibujo.js?v=53731fbaad" defer></script>
+  <script src="../cotizador-shower/js/producto.js?v=8954cf2b2e" defer></script>
+  <script src="../cotizador-shower/js/dibujo.js?v=39994a2c50" defer></script>
+  <script src="../comun/js/cotizacion.js?v=18882e270a" defer></script>
+  <script src="js/app.js?v=8703150814" defer></script>
 </head>
-<body class="cotizador">
+<body class="cotizador" data-producto="cotizador-marcos">
   <a class="saltar" href="#configurar">Ir a las opciones</a>
 
   <header class="barra">
-    <p class="marca"><strong data-negocio="nombre"></strong><span data-negocio="bajada"></span></p>
+    <a class="marca" data-portada href="../cotizador/"><strong data-negocio="nombre"></strong><span data-negocio="bajada"></span></a>
     <button class="boton boton-linea" type="button" id="abrir-cotizacion">Cotización <span class="cuenta" id="cuenta">0</span></button>
   </header>
 
@@ -49,6 +58,7 @@
         <h1>Arma tu pieza y conoce el precio al instante</h1>
         <h2 tabindex="-1" id="t-trabajo">¿Qué vamos a armar?</h2>
         <fieldset class="tipos" id="tipos" aria-labelledby="t-trabajo"></fieldset>
+        <p class="cruce">¿Buscabas otra cosa? <a data-portada href="../cotizador/">Ver todos los productos</a></p>
       </section>
 
       <section class="paso" data-paso="medidas" hidden>
@@ -134,7 +144,13 @@
         <button class="enlace" type="button" id="reiniciar">Empezar de nuevo</button>
       </section>
 
-      <p class="credito" id="credito">Demostración con precios de ejemplo. Diseñado por <a href="https://luisdesign.cl" target="_blank" rel="noopener">Luis Design</a>.</p>
+      <footer class="credito" id="credito" hidden>
+        <a class="credito-logo" href="https://luisdesign.cl" target="_blank" rel="noopener"><img src="img/logo-luis-design.webp" width="500" height="265" alt="Luis Design"></a>
+        <div>
+          <p>Un producto de Luis Design.<span id="precios-demo"> Precios de ejemplo.</span></p>
+          <p id="credito-demo">¿Quieres uno así, o algo similar, para tu negocio? <a id="credito-enlace" href="https://wa.me/56958217041" target="_blank" rel="noopener">Cotízalo por WhatsApp</a></p>
+        </div>
+      </footer>
     </form>
   </main>
 
@@ -144,29 +160,6 @@
     <button class="boton boton-lleno" type="button" id="seguir"></button>
   </div>
 
-  <dialog class="hoja" id="hoja" aria-labelledby="titulo-hoja">
-    <div class="hoja-cabeza">
-      <h2 id="titulo-hoja">Mi cotización</h2>
-      <button class="boton boton-linea" type="button" id="cerrar-hoja">Agregar otra pieza</button>
-    </div>
-    <p class="logro" id="logro" role="status" hidden></p>
-    <ul class="piezas" id="piezas"></ul>
-    <p class="vacia" id="vacia">Aún no agregas piezas. Arma una y agrégala en el último paso.</p>
-    <div id="hoja-cierre">
-      <dl class="sumas" id="sumas"></dl>
-      <div class="datos-cliente">
-        <label>Tu nombre<span class="campo"><input id="cliente" type="text" autocomplete="name" maxlength="80"></span></label>
-        <label>Comentario para el taller (opcional)<span class="campo"><textarea id="comentario" rows="2" maxlength="400"></textarea></span></label>
-      </div>
-      <div class="hoja-acciones">
-        <button class="boton boton-lleno" type="button" id="whatsapp">Enviar por WhatsApp</button>
-        <button class="boton boton-linea" type="button" id="pdf">Guardar como PDF</button>
-      </div>
-      <p class="ayuda" id="condiciones"></p>
-    </div>
-  </dialog>
-
-  <section class="impresion" id="impresion" aria-hidden="true"></section>
   <p class="brindis" id="brindis" role="status"></p>
 </body>
 </html>

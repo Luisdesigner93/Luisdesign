@@ -17,6 +17,12 @@ deployment:
     - /bin/mkdir -p ${DEPLOYPATH:?}productos/cotizador-marcos/css ${DEPLOYPATH:?}productos/cotizador-marcos/js
     - /bin/cp productos/cotizador-marcos/index.html ${DEPLOYPATH:?}productos/cotizador-marcos/
     - /bin/cp productos/cotizador-marcos/css/cotizador.css ${DEPLOYPATH:?}productos/cotizador-marcos/css/
-    - /bin/cp productos/cotizador-marcos/js/catalogo.js productos/cotizador-marcos/js/calculo.js productos/cotizador-marcos/js/dibujo.js productos/cotizador-marcos/js/app.js ${DEPLOYPATH:?}productos/cotizador-marcos/js/
+    - /bin/cp productos/cotizador-marcos/js/catalogo.js productos/cotizador-marcos/js/calculo.js productos/cotizador-marcos/js/dibujo.js productos/cotizador-marcos/js/producto.js productos/cotizador-marcos/js/app.js ${DEPLOYPATH:?}productos/cotizador-marcos/js/
     - /bin/cp -R productos/cotizador-marcos/fonts productos/cotizador-marcos/img ${DEPLOYPATH:?}productos/cotizador-marcos/
+    # Portada, ventanas y shower doors: los cuatro comparten la cotización y van siempre juntos
+    - /bin/mkdir -p ${DEPLOYPATH:?}productos/comun ${DEPLOYPATH:?}productos/cotizador ${DEPLOYPATH:?}productos/cotizador-ventanas ${DEPLOYPATH:?}productos/cotizador-shower
+    - /bin/cp -R productos/comun/css productos/comun/js ${DEPLOYPATH:?}productos/comun/
+    - /bin/cp -R productos/cotizador/index.html productos/cotizador/css productos/cotizador/js ${DEPLOYPATH:?}productos/cotizador/
+    - /bin/cp -R productos/cotizador-ventanas/index.html productos/cotizador-ventanas/js ${DEPLOYPATH:?}productos/cotizador-ventanas/
+    - /bin/cp -R productos/cotizador-shower/index.html productos/cotizador-shower/js ${DEPLOYPATH:?}productos/cotizador-shower/
     - /bin/cp .htaccess index.html inicio.html 404.html privacidad.html sobre-mi.html blog.html googlecfaefa6ff69d546e.html robots.txt sitemap.xml llms.txt favicon.png favicon.svg apple-touch-icon.png $DEPLOYPATH

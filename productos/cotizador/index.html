@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cotizador de marcos, ventanas y shower doors</title>
+  <meta name="description" content="Elige qué quieres cotizar, mira tu pieza a escala y conoce el precio al instante.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preload" href="../cotizador-marcos/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../cotizador-marcos/css/cotizador.css?v=773d04fb42">
+  <link rel="stylesheet" href="../comun/css/cotizacion.css?v=14765b3281">
+  <link rel="stylesheet" href="css/portada.css?v=42e1d5ead7">
+  <script src="../comun/js/base.js?v=cb77e0eb3f" defer></script>
+  <script src="../comun/js/negocio.js?v=376bd3b370" defer></script>
+  <script src="../cotizador-marcos/js/catalogo.js?v=e6413c8715" defer></script>
+  <script src="../cotizador-marcos/js/calculo.js?v=f131718f62" defer></script>
+  <script src="../cotizador-marcos/js/dibujo.js?v=1766556ffe" defer></script>
+  <script src="../cotizador-marcos/js/producto.js?v=001695e56d" defer></script>
+  <script src="../cotizador-ventanas/js/producto.js?v=3e42169743" defer></script>
+  <script src="../cotizador-ventanas/js/dibujo.js?v=53731fbaad" defer></script>
+  <script src="../cotizador-shower/js/producto.js?v=8954cf2b2e" defer></script>
+  <script src="../cotizador-shower/js/dibujo.js?v=39994a2c50" defer></script>
+  <script src="../comun/js/cotizacion.js?v=18882e270a" defer></script>
+  <script src="js/portada.js?v=524ef75808" defer></script>
+</head>
+<body class="cotizador portada">
+  <header class="barra">
+    <p class="marca"><strong data-negocio="nombre"></strong><span data-negocio="bajada"></span></p>
+    <button class="boton boton-linea" type="button" id="abrir-cotizacion">Cotización <span class="cuenta" id="cuenta">0</span></button>
+  </header>
+
+  <main class="elegir">
+    <h1>¿Qué quieres cotizar?</h1>
+    <p>Elige uno para empezar. Puedes sumar los demás a la misma cotización.</p>
+    <ul>
+      <li><a data-ir-a="cotizador-marcos" href="../cotizador-marcos/"><span class="escena"></span><span class="rotulo"><b>Marcos y vidrios</b><small>Cuadros, espejos y vidrios a medida</small></span><i class="llevas" hidden></i></a></li>
+      <li><a data-ir-a="cotizador-ventanas" href="../cotizador-ventanas/"><span class="escena"></span><span class="rotulo"><b>Ventanas de aluminio</b><small>Correderas, proyectantes, fijas y ventanales</small></span><i class="llevas" hidden></i></a></li>
+      <li><a data-ir-a="cotizador-shower" href="../cotizador-shower/"><span class="escena"></span><span class="rotulo"><b>Shower doors</b><small>Correderas, abatibles, en esquina y paneles fijos</small></span><i class="llevas" hidden></i></a></li>
+    </ul>
+  </main>
+</body>
+</html>

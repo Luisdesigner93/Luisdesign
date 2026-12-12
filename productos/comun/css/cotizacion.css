@@ -1,0 +1,13 @@
+/* Cotización compartida por marcos, ventanas y shower doors */
+.marca { color: inherit; text-decoration: none; }
+.cruce { margin-top: 18px !important; font-size: 14px; color: var(--tinta-media); }
+.cruce a { display: inline-block; padding: 4px 0; color: var(--tinta); font-weight: 650; text-underline-offset: 3px; }
+.piezas .grupo { display: flex; align-items: baseline; justify-content: space-between; padding: 22px 0 8px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.grupo h3 { margin: 0; font-size: 17px; font-weight: 750; }
+.hoja .vacia { padding: 28px 0 0; }
+.sumar { padding: 20px 0 14px; }
+.sumar h3 { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.sumar div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sumar .boton { min-width: 0; padding-inline: 6px; color: var(--tinta); font-size: 15px; }
+@media (max-width: 480px) { .piezas .grupo > span { grid-column: auto; } .sumar .boton { font-size: 14px; } }
+@media print { .impresion .grupo th { padding-top: 16px; font-size: 11.5pt; } }

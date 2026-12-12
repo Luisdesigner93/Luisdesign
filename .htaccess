@@ -25,6 +25,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^(tools|_interno|\.claude)(/|$) - [F,L]
   RewriteRule ^(README\.md|\.gitignore)$ - [F,L]
   # Cotizador de marcos: el panel del taller no tiene clave; si se subiera por error, queda bloqueado
+  RewriteRule ^productos/(README\.md|cotizador-(ventanas|shower)/tests(/.*)?)$ - [F,L,NC]
   RewriteRule ^productos/cotizador-marcos/(taller(\.html)?|(css|js)/taller\.(css|js)|tests(/.*)?|README\.md)$ - [F,L,NC]
 
   # Páginas eliminadas o movidas (no se rompen enlaces ya compartidos)
